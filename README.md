@@ -15,7 +15,7 @@ from a single tool run up to parameter studies of the aircraft range.
 | RCE ≥ 10.5 | runs the workflows | [rcenvironment.de → Download](https://rcenvironment.de/pages/download.html) |
 | Java ≥ 11 (64-bit) | required by RCE (not bundled with it) | e.g. [Adoptium Temurin](https://adoptium.net) or `apt install openjdk-17-jre` |
 
-Tested on Linux with RCE 10.8.1 (TODO: verify on Windows before publishing).
+Tested on Windows and Linux with RCE 10.8.1.
 
 ## Setup (once, about 10 minutes)
 
