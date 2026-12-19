@@ -91,6 +91,10 @@ class ToolWrapper:
         performance_tool = Performance(self.tool_data)
         performance_tool.run()
         self.tool_data = performance_tool.get_data()
+        print(
+            "Range: %.0f km, flight time: %.1f h"
+            % (self.tool_data["range"] / 1000.0, self.tool_data["flight_time"] / 3600.0)
+        )
 
     def postprocessing(self):
 

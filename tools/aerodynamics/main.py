@@ -20,7 +20,7 @@ class ToolWrapper:
 
         self.tool_data = {
             "geometry": {"wingArea": None, "aspectRatio": None},
-            "masses": {"structure": None, "payload": None, "fule": None},
+            "masses": {"structure": None, "payload": None, "fuel": None},
             "operation": {"altitude": None, "machNumber": None},
             "results": {
                 "cl": None,
@@ -50,8 +50,10 @@ class ToolWrapper:
         aircraft_config = mgr.get_configuration(self.tigl._handle.value)
         wing = aircraft_config.get_wing(1)
 
-        self.tool_data["geometry"]["wingArea"] = wing.get_surface_area()
+        # Reference area consistent with TiGL's aspect ratio: S = b^2 / AR
+        span = self.tigl.wingGetSpan(wing.get_uid())
         self.tool_data["geometry"]["aspectRatio"] = wing.get_aspect_ratio()
+        self.tool_data["geometry"]["wingArea"] = span**2 / wing.get_aspect_ratio()
 
         # Evaluate masses:
         model_xpath = self.tixi.uIDGetXPath(self.model_uid)

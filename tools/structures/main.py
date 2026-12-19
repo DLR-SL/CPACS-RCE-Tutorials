@@ -18,7 +18,7 @@ class ToolWrapper:
 
         self.model_uid = None
 
-        self.input_data = {"span": None, "aspectRatio": None}
+        self.input_data = {"span": None, "wingArea": None, "payload": None, "fuel": None}
         self.result = None
 
     def preprocessing(self):
@@ -46,15 +46,34 @@ class ToolWrapper:
         wing_uid = wing.get_uid()
 
         self.input_data["span"] = self.tigl.wingGetSpan(wing_uid)
-        self.input_data["aspectRatio"] = wing.get_aspect_ratio()
+        # Reference area consistent with TiGL's aspect ratio: S = b^2 / AR
+        self.input_data["wingArea"] = self.input_data["span"] ** 2 / wing.get_aspect_ratio()
+
+        # Payload and fuel determine the weight the wing has to carry
+        model_xpath = self.tixi.uIDGetXPath(self.model_uid)
+        massBreakdown_xpath = model_xpath + "/analyses/massBreakdown"
+        for key in ("payload", "fuel"):
+            xpath = f"{massBreakdown_xpath}/{key}/massDescription/mass"
+            if not self.tixi.checkElement(xpath):
+                raise RuntimeError(
+                    f"{xpath} not found. Set createMassBreakdown to true in the AC Designer inputs."
+                )
+            self.input_data[key] = self.tixi.getDoubleElement(xpath)
 
     def compute(self):
 
         # Call the actual tool
         calculator = StructureMassCalculator(
-            self.input_data["span"], self.input_data["aspectRatio"]
+            span=self.input_data["span"],
+            wing_area=self.input_data["wingArea"],
+            payload_mass=self.input_data["payload"],
+            fuel_mass=self.input_data["fuel"],
         )
         self.result = calculator.run()
+        print(
+            "Wing mass: %.1f kg, operating empty mass: %.1f kg, take-off mass: %.1f kg"
+            % (self.result["wing"], self.result["operating_empty"], self.result["take_off"])
+        )
 
     def postprocessing(self):
 
@@ -78,16 +97,14 @@ class ToolWrapper:
         self.tixi.addTextElement(log_entry_xpath, "timestamp", timestamp)
         self.tixi.addTextElement(log_entry_xpath, "creator", "Structures Tool")
 
-        # Add mass breakdown entry:
-        self._addElement("")
-
+        # Add mass breakdown entry: operating empty mass = wing + rest of the aircraft
         model_xpath = self.tixi.uIDGetXPath(self.model_uid)
         self._addElement(
             model_xpath + "/analyses/massBreakdown/mOEM/massDescription/mass",
-            "%f" % self.result,
+            "%f" % self.result["operating_empty"],
         )
         self.tixi.addTextAttribute(
-            model_xpath + "/analyses/massBreakdown/mOEM/massDescription", "uID", "mWing"
+            model_xpath + "/analyses/massBreakdown/mOEM/massDescription", "uID", "mOEM"
         )
 
         if self.cpacs_output:

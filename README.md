@@ -66,6 +66,10 @@ finish. The project `PC3` now shows up in the Project Explorer.
 | `05_performance_I.wf` | the full chain: range of the aircraft | aspect ratio, wing area, altitude, velocity, masses |
 | `05_performance_II.wf` | parametric study of the range | wing area, altitude, velocity, masses |
 
+Recommended start values for a realistic two-seat motor glider: wing area 15 m², aspect ratio 20,
+altitude 500 m, velocity 40 m/s, payload 200 kg, fuel 70 kg. The models behind the tools and
+the expected results are explained in [docs/physics.md](docs/physics.md).
+
 Double-click a workflow, press *Execute* (green arrow) and enter the start values. Results are written
 to `workflows/PC3/0X_results/`; every run is also available in RCE's *Data Management Browser*.
 

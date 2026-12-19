@@ -10,8 +10,12 @@ class Aerodynamics:
         # Constants
         self.g: float = 9.81  # gravitational acceleration [m/s²]
         self.tool_data["g"] = self.g  # store in tool_data if needed later
-        self.e0: float = 0.8  # Oswald efficiency factor
-        self.cd0: float = 0.03  # Zero-lift drag coefficient
+        self.e0: float = 0.8  # Oswald efficiency factor [-]
+        # Zero-lift drag coefficient [-]: about 0.012 for a pure glider; engine,
+        # propeller and landing gear of a motor glider add drag.
+        self.cd0: float = 0.02
+        # Maximum lift coefficient of the clean wing [-]. Above it the wing stalls.
+        self.cl_max: float = 1.4
 
         # Operational parameters
         op = self.tool_data["operation"]
@@ -61,6 +65,13 @@ class Aerodynamics:
         dynamic_pressure = 0.5 * self.rho * self.V**2
         cl = weight / (dynamic_pressure * self.S)
         cd = self.cd0 + cl**2 / (math.pi * self.e0 * self.AR)
+
+        if cl > self.cl_max:
+            stall_speed = math.sqrt(2 * weight / (self.rho * self.S * self.cl_max))
+            print(
+                f"WARNING: CL = {cl:.2f} > CL_max = {self.cl_max}: the aircraft cannot fly "
+                f"at {self.V:.1f} m/s. Minimum speed is about {stall_speed:.1f} m/s."
+            )
 
         # Ensure the results dictionary exists before updating it
         results = self.tool_data.get("results", {})

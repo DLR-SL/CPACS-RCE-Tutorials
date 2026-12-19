@@ -197,9 +197,14 @@ class AircraftDesigner:
         )
         self.update_tigl()
 
+    def _reference_area(self, wing):
+        """Reference wing area S = b^2 / AR, consistent with TiGL's aspect ratio."""
+        span = self.tigl.wingGetSpan(wing.get_uid())
+        return span**2 / wing.get_aspect_ratio()
+
     def set_area(self, wing):
 
-        old_area = wing.get_surface_area()
+        old_area = self._reference_area(wing)
 
         new_area = self.geometry["wingArea"]
         scaling = sqrt(new_area / old_area)
@@ -247,7 +252,7 @@ class AircraftDesigner:
         uid = wing.get_uid()
 
         print("Wing span: ", self.tigl.wingGetSpan(uid))
-        print("Wing area: ", wing.get_surface_area())
+        print("Wing area: ", self._reference_area(wing))
         print("Aspect ratio: ", wing.get_aspect_ratio())
 
     def get_span(self):
@@ -263,7 +268,7 @@ class AircraftDesigner:
         mgr = tigl3.configuration.CCPACSConfigurationManager.get_instance()
         aircraft_config = mgr.get_configuration(self.tigl._handle.value)
         wing = aircraft_config.get_wing(1)
-        return wing.get_surface_area()
+        return self._reference_area(wing)
 
     def get_aspect_ratio(self):
         self.update_tigl()

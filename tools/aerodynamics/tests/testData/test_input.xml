@@ -574,8 +574,8 @@
               </massDescription>
             </payload>
             <mOEM>
-              <massDescription uID="mWing">
-                <mass>180.078528</mass>
+              <massDescription uID="mOEM">
+                <mass>580.000000</mass>
               </massDescription>
             </mOEM>
           </massBreakdown>
