@@ -73,7 +73,8 @@ Project Explorer.
 
 Recommended start values for a realistic two-seat motor glider: wing area 15 m², aspect ratio 20,
 altitude 500 m, velocity 40 m/s, payload 200 kg, take-off mass 850 kg. The take-off mass is fixed;
-whatever the structure and the payload leave of it is fuel. The models behind the tools and
+whatever the structure and the payload leave of it is fuel. The AC Designer builds this aircraft by
+scaling the wing of the Pilatus P-3, a training aircraft from the 1950s. The models behind the tools and
 the expected results are explained in [docs/physics.md](docs/physics.md).
 How a tool is connected to CPACS (a core without CPACS plus a wrapper around it) is explained in
 [docs/tools.md](docs/tools.md).

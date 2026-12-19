@@ -28,8 +28,9 @@ flight state    fuel
 
 ## 1. AC Designer: geometry and flight state
 
-The tool scales the wing of the CPACS model so that it has the requested wing area S and
-aspect ratio AR (with TiGL). It also writes payload, take-off mass, altitude and Mach number into
+The tool starts from the wing of the Pilatus P-3, a training aircraft from the 1950s
+(S ≈ 16 m², AR ≈ 6.2), and scales it with TiGL to the requested wing area S and aspect ratio AR.
+With the start values above the result is the much more slender wing of the motor glider. It also writes payload, take-off mass, altitude and Mach number into
 the CPACS file.
 
 The air at the given altitude follows the International Standard Atmosphere (ISA), valid up to 11 km:

@@ -51,6 +51,12 @@ flight state). From these few parameters it builds a complete CPACS aircraft mod
 aircraft, scales the wing with TiGL and creates the first entries of the mass breakdown and the aero
 map. Structures, Aerodynamics and Performance then analyse this model.
 
+The template is the wing of the **Pilatus P-3**, a training aircraft from the 1950s (data set by
+Prof. Michel Guillaume, span 10 m, aspect ratio 6.2). The AC Designer scales it to the requested wing
+area and aspect ratio, for the recommended start values to the wing of a two-seat motor glider
+(15 m², aspect ratio 20). Starting from a known aircraft and scaling it is a common way to get a first
+design.
+
 In real aircraft design this is the job of a conceptual design tool. Such a tool works directly in
 CPACS, so it has no separate core either. The cycle usually does not stop after one pass: the analysis
 results (a heavier wing, more drag) go back to the design tool, which **re-sizes** the aircraft, and
