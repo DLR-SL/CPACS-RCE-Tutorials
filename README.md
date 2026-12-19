@@ -81,7 +81,9 @@ on the workflow canvas. Text output of the tools and of the *Evaluation* scripts
 *Workflow Console*. CPACS results are written to the folders `0X_results` of the project; every run is also available
 in RCE's *Data Management Browser*.
 
-Background on CPACS: `workflows/Material/`.
+Background on CPACS: M. Alder, E. Moerland, J. Jepsen, B. Nagel, *Recent Advances in Establishing a
+Common Language for Aircraft Design with CPACS*, Aerospace Europe Conference 2020, Bordeaux,
+[doi:10.5281/zenodo.23764824](https://doi.org/10.5281/zenodo.23764824) (open access).
 
 ## Troubleshooting
 
