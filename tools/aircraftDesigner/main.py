@@ -19,7 +19,6 @@ class AircraftDesigner:
         self.model_uid = None
         self.geometry = {"wingSpan": None, "wingArea": None, "aspectRatio": None}
         self.masses = {"payload": None, "takeOffMass": None, "createMassBreakdown": False}
-        self.materials = {"wing": None}
         self.operation = {
             "altitude": None,
             "velocity": None,
@@ -111,8 +110,6 @@ class AircraftDesigner:
         self.operation["createAeroMap"] = self._getBooleanElement(
             f"/acDesigner/operation/createAeroMap"
         )
-        self.materials["wing"] = self._getTextElement(f"/acDesigner/materials/wing")
-        pass
 
     def process_output(self):
         """Adds metadata to the CPACS file and saves the modified file."""
