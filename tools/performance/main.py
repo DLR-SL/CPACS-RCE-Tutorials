@@ -98,23 +98,7 @@ class ToolWrapper:
 
     def postprocessing(self):
 
-        # Add header info:
-        version = self.tixi.getTextElement("/cpacs/header/version")
-        version_info_xpath = (
-            f"/cpacs/header/versionInfos/versionInfo[@version='{version}']"
-        )
-        change_log_xpath = version_info_xpath + "/changeLog"
-
-        if not self.tixi.checkElement(change_log_xpath):
-            self.tixi.createElement(version_info_xpath, "changeLog")
-
-        timestamp = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
-
-        log_entry_xpath = change_log_xpath + "/logEntry[last()]"
-        self.tixi.createElement(change_log_xpath, "logEntry")
-        self.tixi.addTextElement(log_entry_xpath, "description", "Add range")
-        self.tixi.addTextElement(log_entry_xpath, "timestamp", timestamp)
-        self.tixi.addTextElement(log_entry_xpath, "creator", "Performance Tool")
+        self._add_log_entry("Add range", "Performance Tool")
 
         # Add trajectory:
         model_xpath = self.tixi.uIDGetXPath(self.model_uid)
@@ -128,14 +112,48 @@ class ToolWrapper:
         )
         self.tixi.addTextAttribute(trajectory_xpath, "uID", "maxRangeTrajectory")
 
-        if self.cpacs_output:
-            output_dir = os.path.dirname(self.cpacs_output)
+        self._save(self.cpacs_output)
+
+    def run(self):
+        print("========= Performance =========")
+        self.preprocessing()
+        self.compute()
+        self.postprocessing()
+
+    # ------------------------------------------------------------------
+    # CPACS helpers: the same in every tool, nothing tool-specific below
+    # ------------------------------------------------------------------
+
+    def _add_log_entry(self, description, creator):
+        """Documents the change in the CPACS header (versionInfo/changeLog)."""
+        version = self.tixi.getTextElement("/cpacs/header/version")
+        version_info_xpath = (
+            f"/cpacs/header/versionInfos/versionInfo[@version='{version}']"
+        )
+        change_log_xpath = version_info_xpath + "/changeLog"
+
+        if not self.tixi.checkElement(change_log_xpath):
+            self.tixi.createElement(version_info_xpath, "changeLog")
+
+        timestamp = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+
+        log_entry_xpath = change_log_xpath + "/logEntry[last()]"
+        self.tixi.createElement(change_log_xpath, "logEntry")
+        self.tixi.addTextElement(log_entry_xpath, "description", description)
+        self.tixi.addTextElement(log_entry_xpath, "timestamp", timestamp)
+        self.tixi.addTextElement(log_entry_xpath, "creator", creator)
+
+    def _save(self, path):
+        """Writes the CPACS file to path (nothing is written if path is None)."""
+        if path:
+            output_dir = os.path.dirname(path)
             if output_dir:
                 os.makedirs(output_dir, exist_ok=True)
-            self.tixi.save(self.cpacs_output)
+            self.tixi.save(path)
             self.tixi.close()
 
     def _addElement(self, xpath, value=None, overwrite=True):
+        """Sets the text of xpath and creates missing parent elements on the way."""
         elements = xpath.strip("/").split("/")
         current_xpath = ""
 
@@ -148,7 +166,7 @@ class ToolWrapper:
                         self.tixi.updateTextElement(current_xpath, value)
                     else:
                         print(
-                            f"Warnung: Element {current_xpath} exists and will not be overwritten."
+                            f"Warning: element {current_xpath} exists and will not be overwritten."
                         )
                 else:
                     self.tixi.addTextElement(
@@ -159,12 +177,6 @@ class ToolWrapper:
                 clean_elem = elem.split("[")[0]
                 self.tixi.createElement("/" + "/".join(elements[:i]), clean_elem)
 
-    def run(self):
-        print("========= Performance =========")
-        self.preprocessing()
-        self.compute()
-        self.postprocessing()
-
 
 if __name__ == "__main__":
 
@@ -173,14 +185,14 @@ if __name__ == "__main__":
     parser.add_argument(
         "--cpacs_input",
         type=str,
-        default=os.path.join(os.getcwd(), "cpacsIO", "cpacs_in.xml"),
+        required=True,
         help="Path to the CPACS input file",
     )
 
     parser.add_argument(
         "--cpacs_output",
         type=str,
-        default=os.path.join(os.getcwd(), "cpacsIO", "cpacs_out.xml"),
+        required=True,
         help="Path to the CPACS output file",
     )
 

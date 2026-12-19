@@ -8,6 +8,7 @@ workflow 05.
 """
 import importlib.util
 import math
+import sys
 from pathlib import Path
 
 import pytest
@@ -102,7 +103,44 @@ def test_range_has_an_optimum_aspect_ratio():
 
 def test_certification_span_loading_limit():
     # CS-22: m_TO / b^2 <= 3 kg/m^2. The reference aircraft complies, the range optimum does not.
-    assert MTOM / (20 * S) <= 3 < MTOM / (12 * S)
+    reference = masses(span=math.sqrt(20 * S))
+    optimum = masses(span=math.sqrt(12 * S))
+    assert reference["span_loading"] == pytest.approx(MTOM / (20 * S))
+    assert reference["span_loading_ok"] and not optimum["span_loading_ok"]
+
+
+def _load_wrapper(tool):
+    """Loads tools/<tool>/main.py, which imports the core from its own src package."""
+    for name in [m for m in sys.modules if m == "src" or m.startswith("src.")]:
+        del sys.modules[name]
+    sys.path.insert(0, str(TOOLS / tool))
+    try:
+        return _load(f"{tool}/main.py", f"{tool}_wrapper")
+    finally:
+        sys.path.pop(0)
+
+
+# ICAO standard atmosphere (ICAO Doc 7488/3) at geopotential altitude, as used in CPACS:
+# altitude [m] -> density [kg/m^3], speed of sound [m/s]
+ISA_TABLE = [(0.0, 1.2250, 340.29), (5000.0, 0.73612, 320.53), (10000.0, 0.41271, 299.46)]
+
+
+@pytest.mark.parametrize("h, rho, a", ISA_TABLE)
+def test_isa_is_the_same_in_all_tools(h, rho, a):
+    # CPACS defines altitude and Mach number with the ICAO standard atmosphere (ISA). Three tools
+    # implement it (AC Designer and Performance in the wrapper, Aerodynamics in its core): all must agree.
+    designer = _load_wrapper("aircraftDesigner").AircraftDesigner(None, None)
+    performance_wrapper = _load_wrapper("performance").ToolWrapper(None, None)
+    aero_core = aerodynamics.Aerodynamics({
+        "operation": {"altitude": h, "machNumber": 0.1},
+        "geometry": {"wingArea": S, "aspectRatio": AR},
+        "masses": {"structure": 0.0, "payload": 0.0, "fuel": 0.0},
+    })
+
+    assert designer._isa(h) == pytest.approx((rho, a), rel=1e-3)
+    assert aero_core.rho == pytest.approx(rho, rel=1e-3)
+    assert aero_core.a == pytest.approx(a, rel=1e-3)
+    assert performance_wrapper._calc_isa(h) == pytest.approx(a, rel=1e-3)
 
 
 def test_higher_aspect_ratio_reduces_drag():

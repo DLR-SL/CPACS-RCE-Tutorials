@@ -1,0 +1,74 @@
+# How a tool is built
+
+Each tool consists of two parts:
+
+| Part | File | Knows about CPACS? | Job |
+|---|---|---|---|
+| **Core** | `tools/<tool>/src/<tool>.py` | no | the actual computation, in the tool's own units and format |
+| **Wrapper** | `tools/<tool>/main.py` | yes | translates between CPACS and the core |
+
+```mermaid
+flowchart LR
+    RCE["RCE workflow"] -- "CPACS file" --> W1
+    subgraph tool ["one tool"]
+        W1["wrapper: read CPACS<br/>(TiXI, TiGL)"] -- "values in the core's<br/>units and format" --> C["core<br/>(no CPACS)"]
+        C -- results --> W2["wrapper: write CPACS"]
+    end
+    W2 -- "CPACS file" --> RCE2["next tool"]
+```
+
+**The core speaks its own language, the wrapper translates.** The core is written as if CPACS did
+not exist. That is how existing programs are connected to CPACS in practice: the program stays as it
+is, only a thin wrapper is added around it.
+
+## What the wrapper translates
+
+The wrapper does everything that depends on CPACS:
+
+- **find the values** in the CPACS file (XPaths, uIDs, TiGL for the geometry),
+- **convert** them into the units and quantities the core expects, following the CPACS conventions,
+- **write the results** back to the right place and document the change in the header.
+
+| Tool | Wrapper reads and converts | Core computes | Wrapper writes |
+|---|---|---|---|
+| Structures | span from TiGL, area S = b² / AR, payload, maximum take-off mass | wing mass, fuel, span loading (CS-22) | `massBreakdown/mOEM`, `massBreakdown/fuel` |
+| Aerodynamics | area, aspect ratio, masses, altitude, Mach number (passed on unchanged) | air density, CL, CD | `aeroPerformanceMap/cl`, `cd` |
+| Performance | take-off mass = sum of the masses, L/D = CL / CD, velocity from Mach number and altitude | range (Breguet), flight time | `trajectory/global/distance` |
+
+Compare Aerodynamics and Performance: CPACS describes the flight condition by altitude and Mach
+number, and defines both with the ICAO standard atmosphere (ISA). The Aerodynamics core works with
+altitude and Mach number anyway, so the wrapper passes them on. The Performance core expects a
+velocity in m/s, so the wrapper converts the Mach number with the ISA. Either way the core is not
+changed for CPACS.
+
+The **AC Designer** is the exception: it has no core, because its job is CPACS itself. It takes a
+template aircraft, scales the wing with TiGL and creates the first entries of the mass breakdown and
+the aero map.
+
+## Structure of a wrapper
+
+Every wrapper has the same three steps, which you also find in the RCE tool integration (pre
+script, command, post script):
+
+```python
+def run(self):
+    self.preprocessing()   # read CPACS, convert to the core's input
+    self.compute()         # call the core
+    self.postprocessing()  # write the results to CPACS
+```
+
+Below `run()` follow the *CPACS helpers*: writing the change log entry, creating elements, saving.
+They are the same in every tool, so you only need to read them once. Each tool keeps its own copy,
+so a tool folder works on its own and can serve as a template for your own tool.
+
+## Why the split pays off
+
+- **Testing without CPACS.** `tools/test_physics.py` checks the physics of all cores directly,
+  without a CPACS file, TiXI or TiGL. The tests per tool (`tools/<tool>/tests/`) run the wrapper the
+  way RCE does.
+- **Exchanging a model.** A better mass estimate only changes the Structures core. The wrapper and
+  the other tools stay as they are, as long as the same values are written to CPACS.
+- **Reusing a tool.** The core can also be used outside of CPACS and RCE, for example in a script or
+  a notebook.
+
+The physics of the cores is explained in [physics.md](physics.md).

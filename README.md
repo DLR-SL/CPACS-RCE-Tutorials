@@ -75,6 +75,8 @@ Recommended start values for a realistic two-seat motor glider: wing area 15 m²
 altitude 500 m, velocity 40 m/s, payload 200 kg, take-off mass 850 kg. The take-off mass is fixed;
 whatever the structure and the payload leave of it is fuel. The models behind the tools and
 the expected results are explained in [docs/physics.md](docs/physics.md).
+How a tool is connected to CPACS (a core without CPACS plus a wrapper around it) is explained in
+[docs/tools.md](docs/tools.md).
 
 Double-click a workflow, press *Execute* (green arrow) and enter the start values. The tasks are written
 on the workflow canvas. Text output of the tools and of the *Evaluation* scripts appears in the

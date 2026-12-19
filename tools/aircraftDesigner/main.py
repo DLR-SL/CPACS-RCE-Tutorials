@@ -113,29 +113,8 @@ class AircraftDesigner:
 
     def process_output(self):
         """Adds metadata to the CPACS file and saves the modified file."""
-        version = self.tixi.getTextElement("/cpacs/header/version")
-        version_info_xpath = (
-            f"/cpacs/header/versionInfos/versionInfo[@version='{version}']"
-        )
-        change_log_xpath = version_info_xpath + "/changeLog"
-
-        if not self.tixi.checkElement(change_log_xpath):
-            self.tixi.createElement(version_info_xpath, "changeLog")
-
-        timestamp = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
-
-        log_entry_xpath = change_log_xpath + "/logEntry[last()]"
-        self.tixi.createElement(change_log_xpath, "logEntry")
-        self.tixi.addTextElement(log_entry_xpath, "description", "Aircraft initiated")
-        self.tixi.addTextElement(log_entry_xpath, "timestamp", timestamp)
-        self.tixi.addTextElement(log_entry_xpath, "creator", "Aircraft Designer")
-
-        if self.output_file:
-            output_dir = os.path.dirname(self.output_file)
-            if output_dir:
-                os.makedirs(output_dir, exist_ok=True)
-            self.tixi.save(self.output_file)
-            self.tixi.close()
+        self._add_log_entry("Aircraft initiated", "Aircraft Designer")
+        self._save(self.output_file)
 
     def update_tigl(self):
         """Reopens the TiGL configuration after making changes."""
@@ -316,30 +295,6 @@ class AircraftDesigner:
         else:
             return None
 
-    def _addElement(self, xpath, value=None, overwrite=True):
-        elements = xpath.strip("/").split("/")
-        current_xpath = ""
-
-        for i, elem in enumerate(elements):
-            current_xpath += f"/{elem}"
-
-            if i == len(elements) - 1 and value is not None:
-                if self.tixi.checkElement(current_xpath):
-                    if overwrite:
-                        self.tixi.updateTextElement(current_xpath, value)
-                    else:
-                        print(
-                            f"Warnung: Element {current_xpath} exists and will not be overwritten."
-                        )
-                else:
-                    self.tixi.addTextElement(
-                        "/" + "/".join(elements[:-1]), elements[-1], value
-                    )
-
-            elif not self.tixi.checkElement(current_xpath):
-                clean_elem = elem.split("[")[0]
-                self.tixi.createElement("/" +"/".join(elements[:i]), clean_elem)
-
     def create_massBreakdown(self):
 
         if self.masses["createMassBreakdown"]:
@@ -431,6 +386,63 @@ class AircraftDesigner:
         self.create_aeroMap()
         self.process_output()
 
+    # ------------------------------------------------------------------
+    # CPACS helpers: the same in every tool, nothing tool-specific below
+    # ------------------------------------------------------------------
+
+    def _add_log_entry(self, description, creator):
+        """Documents the change in the CPACS header (versionInfo/changeLog)."""
+        version = self.tixi.getTextElement("/cpacs/header/version")
+        version_info_xpath = (
+            f"/cpacs/header/versionInfos/versionInfo[@version='{version}']"
+        )
+        change_log_xpath = version_info_xpath + "/changeLog"
+
+        if not self.tixi.checkElement(change_log_xpath):
+            self.tixi.createElement(version_info_xpath, "changeLog")
+
+        timestamp = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+
+        log_entry_xpath = change_log_xpath + "/logEntry[last()]"
+        self.tixi.createElement(change_log_xpath, "logEntry")
+        self.tixi.addTextElement(log_entry_xpath, "description", description)
+        self.tixi.addTextElement(log_entry_xpath, "timestamp", timestamp)
+        self.tixi.addTextElement(log_entry_xpath, "creator", creator)
+
+    def _save(self, path):
+        """Writes the CPACS file to path (nothing is written if path is None)."""
+        if path:
+            output_dir = os.path.dirname(path)
+            if output_dir:
+                os.makedirs(output_dir, exist_ok=True)
+            self.tixi.save(path)
+            self.tixi.close()
+
+    def _addElement(self, xpath, value=None, overwrite=True):
+        """Sets the text of xpath and creates missing parent elements on the way."""
+        elements = xpath.strip("/").split("/")
+        current_xpath = ""
+
+        for i, elem in enumerate(elements):
+            current_xpath += f"/{elem}"
+
+            if i == len(elements) - 1 and value is not None:
+                if self.tixi.checkElement(current_xpath):
+                    if overwrite:
+                        self.tixi.updateTextElement(current_xpath, value)
+                    else:
+                        print(
+                            f"Warning: element {current_xpath} exists and will not be overwritten."
+                        )
+                else:
+                    self.tixi.addTextElement(
+                        "/" + "/".join(elements[:-1]), elements[-1], value
+                    )
+
+            elif not self.tixi.checkElement(current_xpath):
+                clean_elem = elem.split("[")[0]
+                self.tixi.createElement("/" + "/".join(elements[:i]), clean_elem)
+
 
 def validate_float(value):
     try:
@@ -445,14 +457,14 @@ if __name__ == "__main__":
     parser.add_argument(
         "--toolspecific_file",
         type=str,
-        default=None,
+        required=True,
         help="Empty cpacs file containing only the toolspecific data",
     )
 
     parser.add_argument(
         "--output_file",
         type=str,
-        default=os.path.join(os.getcwd(), "cpacsIO", "aircraft.xml"),
+        required=True,
         help="Path to the CPACS output file",
     )
 

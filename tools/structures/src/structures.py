@@ -27,6 +27,10 @@ leave of it can be filled up with fuel:
 
 A heavier wing therefore means less fuel, which is the trade-off behind the
 optimum aspect ratio for the range.
+
+The certification rule CS-22 limits the span loading of powered sailplanes:
+
+    m_TO / b**2 <= 3 kg/m^2
 """
 
 import math
@@ -41,6 +45,7 @@ THICKNESS_RATIO = 0.14  # airfoil thickness / chord [-]
 SPAR_FACTOR = 2.0  # spar web, joints and fittings roughly double the cap mass [-]
 AREAL_MASS = 8.0  # skin, ribs, control surfaces per m^2 wing area [kg/m^2]
 REST_MASS = 400.0  # fuselage, tail, engine, propeller and systems [kg]
+SPAN_LOADING_LIMIT = 3.0  # CS-22 limit of m_TO / b^2 for powered sailplanes [kg/m^2]
 
 
 class StructureMassCalculator:
@@ -68,8 +73,15 @@ class StructureMassCalculator:
         )
         return m_skin + m_spar
 
+    def span_loading(self) -> float:
+        """Span loading m_TO / b^2 [kg/m^2], limited by CS-22 to SPAN_LOADING_LIMIT."""
+        return self.take_off_mass / self.span**2
+
     def run(self) -> dict:
-        """Returns all masses in kg. Raises ValueError if no fuel is left."""
+        """Returns all masses in kg and the span loading in kg/m^2.
+
+        Raises ValueError if no fuel is left.
+        """
         m_wing = self.wing_mass(self.take_off_mass)
         m_oem = REST_MASS + m_wing
         m_fuel = self.take_off_mass - m_oem - self.payload_mass
@@ -84,4 +96,6 @@ class StructureMassCalculator:
             "operating_empty": m_oem,
             "fuel": m_fuel,
             "take_off": self.take_off_mass,
+            "span_loading": self.span_loading(),
+            "span_loading_ok": self.span_loading() <= SPAN_LOADING_LIMIT,
         }
