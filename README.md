@@ -100,3 +100,7 @@ The workflows without the TiGL Viewer can be run headless, e.g. for testing:
 ```bash
 rce --batch "wf run -p placeholders.json /path/to/workflow.wf"
 ```
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
