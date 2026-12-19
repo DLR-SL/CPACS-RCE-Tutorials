@@ -1,5 +1,89 @@
-# CPACS System for School Interns
+# CPACS Student Tutorials
 
-tbd
+Hands-on tutorials for collaborative aircraft design with [CPACS](https://cpacs.de) and the
+workflow environment [RCE](https://rcenvironment.de). Four small Python tools (aircraft designer,
+structures, aerodynamics, performance) exchange a CPACS file and are chained in RCE workflows,
+from a single tool run up to parameter studies of the aircraft range.
 
 ![RCE example](title_figure.png)
+
+## What you need
+
+| Software | Purpose | Get it |
+|---|---|---|
+| [pixi](https://pixi.sh) | installs Python, TiXI and TiGL for the tools | see below |
+| RCE ≥ 10.5 | runs the workflows | [rcenvironment.de → Download](https://rcenvironment.de/pages/download.html) |
+| Java ≥ 11 (64-bit) | required by RCE (not bundled with it) | e.g. [Adoptium Temurin](https://adoptium.net) or `apt install openjdk-17-jre` |
+
+Tested on Linux with RCE 10.8.1 (TODO: verify on Windows before publishing).
+
+## Setup (once, about 10 minutes)
+
+**1. Install pixi**
+
+- Windows (PowerShell): `powershell -ExecutionPolicy Bypass -c "irm -useb https://pixi.sh/install.ps1 | iex"`
+- Linux/macOS: `curl -fsSL https://pixi.sh/install.sh | sh`
+
+Open a new terminal afterwards.
+
+**2. Get the tutorials and install the tools**
+
+```bash
+git clone --recursive <repository-url>
+cd cpacs-student-tutorials
+pixi install           # Python + TiXI + TiGL (large download, ~3 GB on disk)
+pixi run test          # optional: checks all four tools
+```
+
+**3. Install and start RCE once**
+
+Unpack (Windows: zip) or install (Linux: deb/rpm) RCE and start it once, so it creates its profile folder
+(`%USERPROFILE%\.rce\default` or `~/.rce/default`). Keep it running.
+
+**4. Register the tools in RCE**
+
+```bash
+pixi run install-rce-tools
+```
+
+The four tools appear immediately in the RCE palette under *TutorialTools*. Run this command again
+whenever you move the repository folder.
+
+**5. Open the workflows**
+
+In RCE: *File → Import… → General → Existing Projects into Workspace*, select `workflows/PC3`,
+finish. The project `PC3` now shows up in the Project Explorer.
+
+## Tutorials
+
+| Workflow | You learn | Start values asked at start |
+|---|---|---|
+| `01_simple_design.wf` | run a single tool, inspect the geometry in TiGL Viewer | wing area, aspect ratio |
+| `02_DOE.wf` | design of experiments (Monte Carlo, 20 samples) | – |
+| `03_structures_I.wf` | chain two tools, read results with *XML Values* | wing area, aspect ratio |
+| `03_structures_II.wf` | parametric study of the structural mass | wing area |
+| `04_aerodynamics.wf` | aerodynamic coefficients over the aspect ratio | wing area, altitude, velocity, masses |
+| `05_performance_I.wf` | the full chain: range of the aircraft | aspect ratio, wing area, altitude, velocity, masses |
+| `05_performance_II.wf` | parametric study of the range | wing area, altitude, velocity, masses |
+
+Double-click a workflow, press *Execute* (green arrow) and enter the start values. Results are written
+to `workflows/PC3/0X_results/`; every run is also available in RCE's *Data Management Browser*.
+
+Background on CPACS: `workflows/PC3/Material/`.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| Tool missing in the palette | run `pixi run install-rce-tools` again; check that RCE uses the profile `default` |
+| `Given project not found: PC3` | the project was not imported (step 5) |
+| Tool fails with `pixi: not found` | RCE was started before pixi was installed: restart RCE |
+| Workflow shows *unknown component* | an older RCE version or tool names were changed; do not rename the tools |
+
+## Running without GUI (optional)
+
+The workflows without the TiGL Viewer can be run headless, e.g. for testing:
+
+```bash
+rce --batch "wf run -p placeholders.json /path/to/workflow.wf"
+```

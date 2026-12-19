@@ -1,0 +1,15 @@
+[workspace]
+name = "cpacs-student-tutorials"
+description = "CPACS/RCE student tutorials: Python tools and RCE workflows"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+tixi = ">=3.3"
+tigl = ">=3.4"
+pytest = "*"
+
+[tasks]
+test = { cmd = "pytest -q", cwd = ".", description = "Run the tests of all tools" }
+install-rce-tools = { cmd = "python scripts/install_rce_tools.py", description = "Register the tools in RCE (default profile ~/.rce/default)" }
