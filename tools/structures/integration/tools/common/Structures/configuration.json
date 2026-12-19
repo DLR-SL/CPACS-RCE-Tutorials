@@ -1,0 +1,52 @@
+{
+  "commandScriptLinux" : "",
+  "commandScriptWindows" : "C:\\ProgramData\\mambaforge_24.3.0.0\\Scripts\\activate.bat cpacs\r\npython \"${dir:tool}\"/main.py --cpacs_input=\"${in:XML_in}\" --cpacs_output=\"cpacs_out.xml\"\r\n",
+  "copyToolBehavior" : "never",
+  "deleteWorkingDirectoriesAfterWorkflowExecution" : true,
+  "deleteWorkingDirectoriesNever" : false,
+  "documentationFilePath" : "",
+  "enableCommandScriptWindows" : true,
+  "groupName" : "TutorialTools",
+  "iconHash" : "437a4e5356e28d613362289c71796572",
+  "iconModified" : 1737837053692,
+  "imitationScript" : "",
+  "imitationToolOutputFilename" : "",
+  "inputs" : [ {
+    "inputHandling" : "Single:Queue",
+    "endpointFileName" : "",
+    "endpointDataType" : "FileReference",
+    "defaultInputExecutionConstraint" : "Required",
+    "endpointName" : "XML_in",
+    "defaultInputHandling" : "Single",
+    "inputExecutionConstraint" : "Required",
+    "endpointFolder" : "Input folder"
+  } ],
+  "integrationType" : "Common",
+  "isActive" : true,
+  "launchSettings" : [ {
+    "limitInstallationInstancesNumber" : "10",
+    "limitInstallationInstances" : "false",
+    "rootWorkingDirectory" : "",
+    "host" : "RCE",
+    "toolDirectory" : "D:\\Entwicklung\\SchoolInternRCE\\tools\\structure",
+    "version" : "1.0"
+  } ],
+  "outputs" : [ {
+    "endpointName" : "XML_out",
+    "inputHandling" : "-",
+    "inputExecutionConstraint" : "-",
+    "endpointDataType" : "FileReference"
+  } ],
+  "postScript" : "RCE.write_output(\"XML_out\", \"cpacs_out.xml\")\r\n",
+  "preScript" : "",
+  "toolDescription" : "",
+  "toolIconPath" : "logo.png",
+  "toolIntegrationVersion" : 1,
+  "toolIntegratorE-Mail" : "marko.alder@dlr.de",
+  "toolIntegratorName" : "Marko Alder",
+  "toolName" : "Structures",
+  "toolProperties" : {
+    "Default" : { }
+  },
+  "uploadIcon" : true
+}

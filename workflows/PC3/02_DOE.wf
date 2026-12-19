@@ -1,0 +1,212 @@
+{
+  "identifier" : "6d7ea537-42f7-4c78-a35d-9b41148578c9",
+  "workflowVersion" : "5",
+  "name" : "PC3_design_workflow_2025-03-01_18:17:54_10",
+  "nodes" : [ {
+    "identifier" : "f54ad1cf-ccd6-4ec5-b667-9c5a280c3212",
+    "name" : "AC Designer",
+    "location" : "760:260",
+    "zIndex" : "2",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.integration.common.AC Designer",
+      "version" : "1.0",
+      "name" : "AC Designer"
+    },
+    "configuration" : {
+      "chosenDeleteTempDirBehavior" : "deleteWorkingDirectoriesNever",
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "73dc5b79-fcf4-48f3-ae0c-e8a3cc52aaa8",
+      "name" : "XML_in",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "endpointFileName" : "",
+        "inputExecutionConstraint_4aae3eea" : "RequiredIfConnected",
+        "inputHandling_73b1056e" : "Queue"
+      }
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "0599e412-714c-43a4-bed6-4ab04e91c14b",
+      "name" : "XML_out",
+      "datatype" : "FileReference"
+    } ]
+  }, {
+    "identifier" : "81971492-c496-476d-a717-278edccebe93",
+    "name" : "Design of Experiments",
+    "location" : "660:160",
+    "zIndex" : "1",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.doe.v2",
+      "version" : "4.1",
+      "name" : "Design of Experiments"
+    },
+    "configuration" : {
+      "endSample" : "0",
+      "failLoopOnly-NAV_5e0ed1cd" : "false",
+      "faultTolerance-NAV_5e0ed1cd" : "Fail",
+      "finallyFailIfDiscarded-NAV_5e0ed1cd" : "false",
+      "loopFaultTolerance_5e0ed1cd" : "Fail",
+      "maxRerunBeforeDiscard-NAV_5e0ed1cd" : "1",
+      "maxRerunBeforeFail-NAV_5e0ed1cd" : "1",
+      "method" : "Monte Carlo design",
+      "runNumber" : "20",
+      "seedNumber" : "0",
+      "startSample" : "0",
+      "storeComponentHistoryData" : "true",
+      "table" : ""
+    },
+    "staticOutputs" : [ {
+      "identifier" : "af8bec34-5cb5-46d5-b50d-1b6fd0aad5d8",
+      "name" : "Done",
+      "datatype" : "Boolean"
+    }, {
+      "identifier" : "03d8fd3a-86f2-4726-9969-879e9deae742",
+      "name" : "Number of samples",
+      "datatype" : "Integer"
+    } ],
+    "dynamicOutputs" : [ {
+      "identifier" : "84280182-cf6f-4054-8f8a-712b679b454a",
+      "name" : "aspectRatio",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "lower" : "5",
+        "upper" : "10"
+      }
+    }, {
+      "identifier" : "67d4513d-8dcc-4751-ad22-2e9ac5082c97",
+      "name" : "wingArea",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "lower" : "5",
+        "upper" : "15"
+      }
+    } ]
+  }, {
+    "identifier" : "40775e77-8e76-4320-b90a-d5e7c04df5ea",
+    "name" : "Input Provider",
+    "location" : "600:280",
+    "zIndex" : "4",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.inputprovider",
+      "version" : "3.2",
+      "name" : "Input Provider"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "dynamicOutputs" : [ {
+      "identifier" : "089b5928-fa19-4373-b7ae-f57ed3a546f1",
+      "name" : "Initial XML",
+      "epIdentifier" : "default",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "startValue" : "PC3/input/cpacs_input.xml"
+      }
+    } ]
+  }, {
+    "identifier" : "0554f055-0009-46b5-9e8a-4d59773bbd40",
+    "name" : "TiGL Viewer",
+    "location" : "760:360",
+    "zIndex" : "0",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.tiglviewer",
+      "version" : "3.0",
+      "name" : "TiGL Viewer"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "f1620d0d-7ec2-4a52-b477-229c54b8962a",
+      "name" : "TiGL Viewer File",
+      "datatype" : "FileReference"
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "0a3a2527-4107-4990-8fe8-68617263ca33",
+      "name" : "TiGL Viewer File",
+      "datatype" : "FileReference"
+    } ]
+  }, {
+    "identifier" : "24d7653e-2ea8-4c7e-ba8e-a5dd6e3dad99",
+    "name" : "XML Values",
+    "location" : "680:280",
+    "zIndex" : "3",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.xmlvalues",
+      "version" : "1.0",
+      "name" : "XML Values"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "57eeb8f9-236e-408c-b3f6-d5668d855a32",
+      "name" : "XML",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Constant"
+      }
+    } ],
+    "dynamicInputs" : [ {
+      "identifier" : "9381bcfb-d528-446f-be5b-bfcf106b87a0",
+      "name" : "aspectRatio",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Queue",
+        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='geometry']/*[local-name()='aspectRatio']"
+      }
+    }, {
+      "identifier" : "e5147289-3969-426a-bf17-b5cd7f884c43",
+      "name" : "wingArea",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Queue",
+        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='geometry']/*[local-name()='wingArea']"
+      }
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "046fda38-3f96-4e35-bb31-9395f84400da",
+      "name" : "XML",
+      "datatype" : "FileReference"
+    } ]
+  } ],
+  "connections" : [ {
+    "source" : "f54ad1cf-ccd6-4ec5-b667-9c5a280c3212",
+    "output" : "0599e412-714c-43a4-bed6-4ab04e91c14b",
+    "target" : "0554f055-0009-46b5-9e8a-4d59773bbd40",
+    "input" : "f1620d0d-7ec2-4a52-b477-229c54b8962a"
+  }, {
+    "source" : "81971492-c496-476d-a717-278edccebe93",
+    "output" : "84280182-cf6f-4054-8f8a-712b679b454a",
+    "target" : "24d7653e-2ea8-4c7e-ba8e-a5dd6e3dad99",
+    "input" : "9381bcfb-d528-446f-be5b-bfcf106b87a0"
+  }, {
+    "source" : "81971492-c496-476d-a717-278edccebe93",
+    "output" : "67d4513d-8dcc-4751-ad22-2e9ac5082c97",
+    "target" : "24d7653e-2ea8-4c7e-ba8e-a5dd6e3dad99",
+    "input" : "e5147289-3969-426a-bf17-b5cd7f884c43"
+  }, {
+    "source" : "40775e77-8e76-4320-b90a-d5e7c04df5ea",
+    "output" : "089b5928-fa19-4373-b7ae-f57ed3a546f1",
+    "target" : "24d7653e-2ea8-4c7e-ba8e-a5dd6e3dad99",
+    "input" : "57eeb8f9-236e-408c-b3f6-d5668d855a32"
+  }, {
+    "source" : "24d7653e-2ea8-4c7e-ba8e-a5dd6e3dad99",
+    "output" : "046fda38-3f96-4e35-bb31-9395f84400da",
+    "target" : "f54ad1cf-ccd6-4ec5-b667-9c5a280c3212",
+    "input" : "73dc5b79-fcf4-48f3-ae0c-e8a3cc52aaa8"
+  } ]
+}

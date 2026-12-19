@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cpacs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+       xsi:noNamespaceSchemaLocation="../resources/cpacs_schema.xsd"
+       xsi:schemaLocation="http://www.cpacs.de/acDesigner acDesigner_schema.xsd">
+  <toolspecific>
+      <tool>
+          <name>AC Designer</name>
+          <version>1.2.3</version>
+          <acDesigner xmlns="http://www.cpacs.de/acDesigner" schemaVersion="1.0">
+	          <geometry>
+	              <wingArea>18</wingArea>
+	              <aspectRatio>20</aspectRatio>
+	          </geometry>
+	          <masses>
+	              <fuel>175</fuel>
+	              <payload>250</payload>
+	              <createMassBreakdown>true</createMassBreakdown>
+	          </masses>
+	          <operation>
+	              <altitude>500</altitude>
+	              <velocity>30</velocity>
+	              <createAeroMap>true</createAeroMap>
+	          </operation>
+          </acDesigner>
+      </tool>
+  </toolspecific>
+</cpacs>

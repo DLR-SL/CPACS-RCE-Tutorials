@@ -1,0 +1,393 @@
+{
+  "identifier" : "ace452a0-26d5-479d-a6e9-263f8d36a0b1",
+  "workflowVersion" : "5",
+  "name" : "03_Structures_2025-02-26_10:56:56_08",
+  "nodes" : [ {
+    "identifier" : "364433d2-7f11-4628-a76c-e4bb7444ddf3",
+    "name" : "AC Designer",
+    "location" : "740:560",
+    "zIndex" : "6",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.integration.common.AC Designer",
+      "version" : "1.0",
+      "name" : "AC Designer"
+    },
+    "configuration" : {
+      "chosenDeleteTempDirBehavior" : "deleteWorkingDirectoriesNever",
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "45066408-9565-46ba-91cd-91128ebadc30",
+      "name" : "XML_in",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "endpointFileName" : ""
+      }
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "9a5f335e-b2c2-4443-acef-b5237e1fa5e1",
+      "name" : "XML_out",
+      "datatype" : "FileReference"
+    } ]
+  }, {
+    "identifier" : "9f486513-ce15-436f-a42b-a30f02510097",
+    "name" : "Evaluation",
+    "location" : "1120:560",
+    "zIndex" : "3",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.script",
+      "version" : "3.5",
+      "name" : "Script"
+    },
+    "configuration" : {
+      "pythonExecutionPath" : "${pythonExecutionPath}",
+      "script" : "area = RCE.read_input(\"area\")\r\naspectRatio = RCE.read_input(\"aspectRatio\")\r\nmass = RCE.read_input(\"mass\")\r\n\r\nprint(\"=\"*25, \"Evaluation\", \"=\"*25)\r\nprint(\"Area: %.2f, Aspect Ratio: %.2f => Mass: %.2f\"%(area, aspectRatio, mass))\r\n",
+      "scriptLanguage" : "Jython",
+      "storeComponentHistoryData" : "true",
+      "usageOfScript" : "NEW"
+    },
+    "dynamicInputs" : [ {
+      "identifier" : "a9a6ddec-7b29-4dd9-bdd6-493d91918696",
+      "name" : "area",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Constant"
+      }
+    }, {
+      "identifier" : "1ec767f9-c317-4409-b51c-cbda7d5097ae",
+      "name" : "aspectRatio",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Queue"
+      }
+    }, {
+      "identifier" : "899fd911-2ea1-47ac-aecc-8e0817c4f4c2",
+      "name" : "mass",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Queue"
+      }
+    } ]
+  }, {
+    "identifier" : "f278942a-8dc9-4784-ac23-e1a134360934",
+    "name" : "Input Provider",
+    "location" : "520:580",
+    "zIndex" : "8",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.inputprovider",
+      "version" : "3.2",
+      "name" : "Input Provider"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "dynamicOutputs" : [ {
+      "identifier" : "f2f25a7d-a908-47ce-951f-704616714ad9",
+      "name" : "Initial XML",
+      "epIdentifier" : "default",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "startValue" : "PC3/input/cpacs_input.xml"
+      }
+    } ]
+  }, {
+    "identifier" : "3eef596d-f5a3-4b84-8d44-6c458ed9330a",
+    "name" : "OAD Inputs",
+    "location" : "600:500",
+    "zIndex" : "0",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.inputprovider",
+      "version" : "3.2",
+      "name" : "Input Provider"
+    },
+    "configuration" : {
+      "area" : "${area}",
+      "area_datatype_799ef365" : "float",
+      "storeComponentHistoryData" : "true"
+    },
+    "dynamicOutputs" : [ {
+      "identifier" : "86f1e064-d975-4919-a69d-30bb699baaae",
+      "name" : "area",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "fileSourceType" : "atWorkflowStart",
+        "startValue" : "${span}"
+      }
+    }, {
+      "identifier" : "26aa03c3-1155-4a47-96f9-5a2cf2f6bcb4",
+      "name" : "createMassBreakdown",
+      "epIdentifier" : "default",
+      "datatype" : "Boolean",
+      "metadata" : {
+        "startValue" : "true"
+      }
+    } ]
+  }, {
+    "identifier" : "1376f8f3-9ed3-43c8-865b-f1e4f01baae3",
+    "name" : "Parametric Study",
+    "location" : "480:320",
+    "zIndex" : "4",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.parametricstudy",
+      "version" : "4",
+      "name" : "Parametric Study"
+    },
+    "configuration" : {
+      "failLoopOnly-NAV_5e0ed1cd" : "false",
+      "faultTolerance-NAV_5e0ed1cd" : "Fail",
+      "finallyFailIfDiscarded-NAV_5e0ed1cd" : "false",
+      "loopFaultTolerance_5e0ed1cd" : "Fail",
+      "maxRerunBeforeDiscard-NAV_5e0ed1cd" : "1",
+      "maxRerunBeforeFail-NAV_5e0ed1cd" : "1",
+      "storeComponentHistoryData" : "true"
+    },
+    "dynamicInputs" : [ {
+      "identifier" : "f789c750-342c-45cb-a098-0a715f8f39e6",
+      "name" : "mass",
+      "epIdentifier" : "parameters",
+      "group" : "parameters",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Single"
+      }
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "44606b61-7636-4779-9cd9-6681c485fb7c",
+      "name" : "Design variable",
+      "datatype" : "Float",
+      "metadata" : {
+        "FromValue" : "5",
+        "StepSize" : "1",
+        "ToValue" : "30",
+        "UseInputAsFromValue" : "false",
+        "UseInputAsStepSizeValue" : "false",
+        "UseInputAsToValue" : "false",
+        "fitStepSizeToBounds" : "true"
+      }
+    }, {
+      "identifier" : "672e6e66-97f7-440a-af4f-764c7851183c",
+      "name" : "Done",
+      "datatype" : "Boolean"
+    } ]
+  }, {
+    "identifier" : "a6bf162b-ad3b-49e7-817b-ca0c3855094e",
+    "name" : "Structures",
+    "location" : "900:560",
+    "zIndex" : "5",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.integration.common.Structures",
+      "version" : "1.0",
+      "name" : "Structures"
+    },
+    "configuration" : {
+      "chosenDeleteTempDirBehavior" : "deleteWorkingDirectoriesAfterWorkflowExecution",
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "e9be72dd-de41-4c2a-9e96-320444e85801",
+      "name" : "XML_in",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "endpointFileName" : ""
+      }
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "85ef1e0e-3e6b-41dc-b1b2-ea96aab7b386",
+      "name" : "XML_out",
+      "datatype" : "FileReference"
+    } ]
+  }, {
+    "identifier" : "84596bc4-d56d-4194-824f-e3064ce35c2e",
+    "name" : "TiGL Viewer",
+    "location" : "740:680",
+    "zIndex" : "1",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.tiglviewer",
+      "version" : "3.0",
+      "name" : "TiGL Viewer"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "064c7bce-0dfb-4f00-9447-a83e8674a9b7",
+      "name" : "TiGL Viewer File",
+      "datatype" : "FileReference"
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "db0e4ae9-af24-454d-b47f-e900ec4a91ad",
+      "name" : "TiGL Viewer File",
+      "datatype" : "FileReference"
+    } ]
+  }, {
+    "identifier" : "26c0bde4-d772-41e0-95fa-41c5a6ed47e0",
+    "name" : "XML Values",
+    "location" : "1060:580",
+    "zIndex" : "2",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.xmlvalues",
+      "version" : "1.0",
+      "name" : "XML Values"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "ffac0538-1530-4c53-8a42-dbb0343369ae",
+      "name" : "XML",
+      "datatype" : "FileReference"
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "83475d34-a3d1-439a-a82c-349c5344589f",
+      "name" : "XML",
+      "datatype" : "FileReference"
+    } ],
+    "dynamicOutputs" : [ {
+      "identifier" : "c2dad56b-403b-4d5e-b3f9-79592b79fd1a",
+      "name" : "mass",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "variable.xpath" : "/cpacs/vehicles/aircraft/model[1]/analyses/massBreakdown/mOEM/massDescription/mass"
+      }
+    } ]
+  }, {
+    "identifier" : "ee57d3ab-0872-430c-9e3b-93af661d4f00",
+    "name" : "XML Values (1)",
+    "location" : "600:580",
+    "zIndex" : "7",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.xmlvalues",
+      "version" : "1.0",
+      "name" : "XML Values"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "43d76a48-dcdc-424c-85c6-7056f8fd8017",
+      "name" : "XML",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Constant"
+      }
+    } ],
+    "dynamicInputs" : [ {
+      "identifier" : "37f64c03-fbfb-4c07-8ef3-25eaa5b6e35f",
+      "name" : "create_massBeakdown",
+      "epIdentifier" : "default",
+      "datatype" : "Boolean",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Constant",
+        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='masses']/*[local-name()='createMassBreakdown']"
+      }
+    }, {
+      "identifier" : "d29e27de-6e15-4e3f-9a60-cf7792689d8b",
+      "name" : "wingArea",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Constant",
+        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='geometry']/*[local-name()='wingArea']"
+      }
+    }, {
+      "identifier" : "af14f1b9-91e2-47c4-b9ee-01de8a3d1bb5",
+      "name" : "wingAspectRatio",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Queue",
+        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='geometry']/*[local-name()='aspectRatio']"
+      }
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "bdef6385-3ce0-495c-847c-b7ca6f6a1775",
+      "name" : "XML",
+      "datatype" : "FileReference"
+    } ]
+  } ],
+  "connections" : [ {
+    "source" : "364433d2-7f11-4628-a76c-e4bb7444ddf3",
+    "output" : "9a5f335e-b2c2-4443-acef-b5237e1fa5e1",
+    "target" : "a6bf162b-ad3b-49e7-817b-ca0c3855094e",
+    "input" : "e9be72dd-de41-4c2a-9e96-320444e85801"
+  }, {
+    "source" : "364433d2-7f11-4628-a76c-e4bb7444ddf3",
+    "output" : "9a5f335e-b2c2-4443-acef-b5237e1fa5e1",
+    "target" : "84596bc4-d56d-4194-824f-e3064ce35c2e",
+    "input" : "064c7bce-0dfb-4f00-9447-a83e8674a9b7"
+  }, {
+    "source" : "f278942a-8dc9-4784-ac23-e1a134360934",
+    "output" : "f2f25a7d-a908-47ce-951f-704616714ad9",
+    "target" : "ee57d3ab-0872-430c-9e3b-93af661d4f00",
+    "input" : "43d76a48-dcdc-424c-85c6-7056f8fd8017"
+  }, {
+    "source" : "3eef596d-f5a3-4b84-8d44-6c458ed9330a",
+    "output" : "86f1e064-d975-4919-a69d-30bb699baaae",
+    "target" : "9f486513-ce15-436f-a42b-a30f02510097",
+    "input" : "a9a6ddec-7b29-4dd9-bdd6-493d91918696"
+  }, {
+    "source" : "3eef596d-f5a3-4b84-8d44-6c458ed9330a",
+    "output" : "86f1e064-d975-4919-a69d-30bb699baaae",
+    "target" : "ee57d3ab-0872-430c-9e3b-93af661d4f00",
+    "input" : "d29e27de-6e15-4e3f-9a60-cf7792689d8b"
+  }, {
+    "source" : "3eef596d-f5a3-4b84-8d44-6c458ed9330a",
+    "output" : "26aa03c3-1155-4a47-96f9-5a2cf2f6bcb4",
+    "target" : "ee57d3ab-0872-430c-9e3b-93af661d4f00",
+    "input" : "37f64c03-fbfb-4c07-8ef3-25eaa5b6e35f"
+  }, {
+    "source" : "1376f8f3-9ed3-43c8-865b-f1e4f01baae3",
+    "output" : "44606b61-7636-4779-9cd9-6681c485fb7c",
+    "target" : "9f486513-ce15-436f-a42b-a30f02510097",
+    "input" : "1ec767f9-c317-4409-b51c-cbda7d5097ae"
+  }, {
+    "source" : "1376f8f3-9ed3-43c8-865b-f1e4f01baae3",
+    "output" : "44606b61-7636-4779-9cd9-6681c485fb7c",
+    "target" : "ee57d3ab-0872-430c-9e3b-93af661d4f00",
+    "input" : "af14f1b9-91e2-47c4-b9ee-01de8a3d1bb5"
+  }, {
+    "source" : "a6bf162b-ad3b-49e7-817b-ca0c3855094e",
+    "output" : "85ef1e0e-3e6b-41dc-b1b2-ea96aab7b386",
+    "target" : "26c0bde4-d772-41e0-95fa-41c5a6ed47e0",
+    "input" : "ffac0538-1530-4c53-8a42-dbb0343369ae"
+  }, {
+    "source" : "26c0bde4-d772-41e0-95fa-41c5a6ed47e0",
+    "output" : "c2dad56b-403b-4d5e-b3f9-79592b79fd1a",
+    "target" : "9f486513-ce15-436f-a42b-a30f02510097",
+    "input" : "899fd911-2ea1-47ac-aecc-8e0817c4f4c2"
+  }, {
+    "source" : "26c0bde4-d772-41e0-95fa-41c5a6ed47e0",
+    "output" : "c2dad56b-403b-4d5e-b3f9-79592b79fd1a",
+    "target" : "1376f8f3-9ed3-43c8-865b-f1e4f01baae3",
+    "input" : "f789c750-342c-45cb-a098-0a715f8f39e6"
+  }, {
+    "source" : "ee57d3ab-0872-430c-9e3b-93af661d4f00",
+    "output" : "bdef6385-3ce0-495c-847c-b7ca6f6a1775",
+    "target" : "364433d2-7f11-4628-a76c-e4bb7444ddf3",
+    "input" : "45066408-9565-46ba-91cd-91128ebadc30"
+  } ],
+  "bendpoints" : "[{\"source\":\"1376f8f3-9ed3-43c8-865b-f1e4f01baae3\",\"target\":\"ee57d3ab-0872-430c-9e3b-93af661d4f00\",\"coordinates\":\"400:360,400:700,620:700\"},{\"source\":\"3eef596d-f5a3-4b84-8d44-6c458ed9330a\",\"target\":\"9f486513-ce15-436f-a42b-a30f02510097\",\"coordinates\":\"1160:520\"},{\"source\":\"26c0bde4-d772-41e0-95fa-41c5a6ed47e0\",\"target\":\"1376f8f3-9ed3-43c8-865b-f1e4f01baae3\",\"coordinates\":\"1080:360\"},{\"source\":\"1376f8f3-9ed3-43c8-865b-f1e4f01baae3\",\"target\":\"9f486513-ce15-436f-a42b-a30f02510097\",\"coordinates\":\"1160:360\"}]",
+  "labels" : "[{\"identifier\":\"803ff8b1-cb1f-4898-8595-d8b37d2e4913\",\"headerText\":\"Structural weight (Part II)\",\"text\":\"Vary the span and aspect ratio. Choose only meaningful values by evaluating the aircraft design with TiGL viewer.\\r\\n\\r\\n1) Click \\\"Parametric Study\\\" -> set output values\\r\\n2) Click \\\"execute workflow\\\"\\r\\n3) Enter meaningful value for wing surface\\r\\n4) Click \\\"Pause\\\" to pause the workflow\\r\\n5) Click \\\"Parametric Study\\\" -> a new tab appears next to TiGLViewer -> open it\\r\\n6) Set trace: \\\"name\\\": \\\"mass\\\", \\\"XAxis\\\": Design variable (=aspect ratio), \\\"YAxis\\\": mass\\r\\n7) Click \\\"Resume\\\" to continue workflow\\r\\n8) Inspect the mass increase due to increase of aspect ratio\\r\\n\",\"location\":\"403:11\",\"size\":\"1005:247\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"1\"},{\"identifier\":\"93d3e9c3-d925-4419-a8c7-c7f338a44a42\",\"headerText\":\"\",\"text\":\"Structural Weight\",\"location\":\"879:525\",\"size\":\"124:170\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:128:255\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"4\"},{\"identifier\":\"a72e8eaa-65bc-4256-abd9-5ba3bb25ebcd\",\"headerText\":\"\",\"text\":\"Evaluation\",\"location\":\"1035:529\",\"size\":\"195:162\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:128:192\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"5\"},{\"identifier\":\"bf0436b4-1deb-4e74-a5e8-2d0c842a5d15\",\"headerText\":\"Input: wing area\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n(2) Set a fixed value for wing area.\",\"location\":\"454:480\",\"size\":\"249:201\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"0\"},{\"identifier\":\"c08273d2-79f0-423c-b44f-a94a1da166a0\",\"headerText\":\"Input: aspect ratio\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n(1) Create a parameter study for aspect ratio from 5 to 25\",\"location\":\"454:280\",\"size\":\"264:181\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"2\"},{\"identifier\":\"cf5fb36e-6e34-46a0-bda8-80ba3523e885\",\"headerText\":\"\",\"text\":\"Aircraft Design\",\"location\":\"711:525\",\"size\":\"160:270\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:128:255\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"3\"}]"
+}

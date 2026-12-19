@@ -1,0 +1,231 @@
+{
+  "identifier" : "b3a48037-791f-4de8-89b6-57bcef5de207",
+  "workflowVersion" : "5",
+  "name" : "01_simple_design_2025-03-01_18:16:27_08",
+  "nodes" : [ {
+    "identifier" : "005b870d-1049-4f8e-8d0a-e7ef4c1e71b5",
+    "name" : "AC Designer",
+    "location" : "780:280",
+    "zIndex" : "3",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.integration.common.AC Designer",
+      "version" : "1.0",
+      "name" : "AC Designer"
+    },
+    "configuration" : {
+      "chosenDeleteTempDirBehavior" : "deleteWorkingDirectoriesNever",
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "014c61f6-6a28-494f-8b1a-8da2b680fd77",
+      "name" : "XML_in",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "endpointFileName" : ""
+      }
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "08a982a1-ab38-4967-8068-76c85e49e785",
+      "name" : "XML_out",
+      "datatype" : "FileReference"
+    } ]
+  }, {
+    "identifier" : "956f2143-21fc-4340-b383-6b7b0504db9f",
+    "name" : "Input Provider",
+    "location" : "600:360",
+    "zIndex" : "4",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.inputprovider",
+      "version" : "3.2",
+      "name" : "Input Provider"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "dynamicOutputs" : [ {
+      "identifier" : "c1deab93-3adb-448a-9c2d-bcd75c4661d6",
+      "name" : "Initial XML",
+      "epIdentifier" : "default",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "startValue" : "PC3/input/cpacs_input.xml"
+      }
+    } ]
+  }, {
+    "identifier" : "484342b7-9391-4d49-9beb-e8ec63d9904b",
+    "name" : "OAD Inputs",
+    "location" : "540:300",
+    "zIndex" : "0",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.inputprovider",
+      "version" : "3.2",
+      "name" : "Input Provider"
+    },
+    "configuration" : {
+      "aspectRatio" : "${aspectRatio}",
+      "aspectRatio_datatype_799ef365" : "float",
+      "storeComponentHistoryData" : "true",
+      "wingArea" : "${wingArea}",
+      "wingArea_datatype_799ef365" : "float"
+    },
+    "dynamicOutputs" : [ {
+      "identifier" : "a05b066f-402c-4a3d-b17b-9976ccd0bdaf",
+      "name" : "aspectRatio",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "fileSourceType" : "atWorkflowStart",
+        "startValue" : "${aspectRatio}"
+      }
+    }, {
+      "identifier" : "ed025ea0-9288-49c9-8d6f-ac7e06038ddd",
+      "name" : "wingArea",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "fileSourceType" : "atWorkflowStart",
+        "startValue" : "${span}"
+      }
+    } ]
+  }, {
+    "identifier" : "b8d4c18c-0be5-4998-8705-353b6923eb88",
+    "name" : "Output Writer",
+    "location" : "800:440",
+    "zIndex" : "2",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.outputwriter",
+      "version" : "2.1",
+      "name" : "Output Writer"
+    },
+    "configuration" : {
+      "OWWritePath" : "${targetRootFolder}",
+      "OverwriteFilesAndDirs" : "true",
+      "SelectRootOnWorkflowStart" : "false",
+      "SelectedRoot" : "D:\\Entwicklung\\SchoolInternRCE\\workflows\\PC3",
+      "outputLocations" : "{}",
+      "storeComponentHistoryData" : "true"
+    },
+    "dynamicInputs" : [ {
+      "identifier" : "e0c4e7c5-1323-4d88-9bb1-a6670783793f",
+      "name" : "aircraft",
+      "epIdentifier" : "default",
+      "group" : "write",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "filename" : "result_[Timestamp at workflow start].xml",
+        "folderForSaving" : "[root]\\01_results",
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Queue"
+      }
+    } ]
+  }, {
+    "identifier" : "6055f12c-1d89-426c-83a9-278e9635a620",
+    "name" : "TiGL Viewer",
+    "location" : "940:280",
+    "zIndex" : "1",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.tiglviewer",
+      "version" : "3.0",
+      "name" : "TiGL Viewer"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "da583401-8e69-4f09-b498-54056d1d4361",
+      "name" : "TiGL Viewer File",
+      "datatype" : "FileReference"
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "b29aa65b-cf45-4102-915d-a625fea32653",
+      "name" : "TiGL Viewer File",
+      "datatype" : "FileReference"
+    } ]
+  }, {
+    "identifier" : "d2a35528-e13d-4f4f-8128-1ef7b3f6bf42",
+    "name" : "XML Values",
+    "location" : "600:300",
+    "zIndex" : "5",
+    "active" : "true",
+    "component" : {
+      "identifier" : "de.rcenvironment.xmlvalues",
+      "version" : "1.0",
+      "name" : "XML Values"
+    },
+    "configuration" : {
+      "storeComponentHistoryData" : "true"
+    },
+    "staticInputs" : [ {
+      "identifier" : "0fc5374d-7b6f-4700-97a5-146b8d53de4c",
+      "name" : "XML",
+      "datatype" : "FileReference",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Constant"
+      }
+    } ],
+    "dynamicInputs" : [ {
+      "identifier" : "ce5fccca-f419-4494-ab90-29b65585861f",
+      "name" : "aspectRatio",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Constant",
+        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='geometry']/*[local-name()='aspectRatio']"
+      }
+    }, {
+      "identifier" : "1a8ab6cc-1197-46da-b4d5-0f837132ed7d",
+      "name" : "wingArea",
+      "epIdentifier" : "default",
+      "datatype" : "Float",
+      "metadata" : {
+        "inputExecutionConstraint_4aae3eea" : "Required",
+        "inputHandling_73b1056e" : "Constant",
+        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='geometry']/*[local-name()='wingArea']"
+      }
+    } ],
+    "staticOutputs" : [ {
+      "identifier" : "35a9f239-d84e-429b-91e1-1d578b89e637",
+      "name" : "XML",
+      "datatype" : "FileReference"
+    } ]
+  } ],
+  "connections" : [ {
+    "source" : "005b870d-1049-4f8e-8d0a-e7ef4c1e71b5",
+    "output" : "08a982a1-ab38-4967-8068-76c85e49e785",
+    "target" : "b8d4c18c-0be5-4998-8705-353b6923eb88",
+    "input" : "e0c4e7c5-1323-4d88-9bb1-a6670783793f"
+  }, {
+    "source" : "005b870d-1049-4f8e-8d0a-e7ef4c1e71b5",
+    "output" : "08a982a1-ab38-4967-8068-76c85e49e785",
+    "target" : "6055f12c-1d89-426c-83a9-278e9635a620",
+    "input" : "da583401-8e69-4f09-b498-54056d1d4361"
+  }, {
+    "source" : "956f2143-21fc-4340-b383-6b7b0504db9f",
+    "output" : "c1deab93-3adb-448a-9c2d-bcd75c4661d6",
+    "target" : "d2a35528-e13d-4f4f-8128-1ef7b3f6bf42",
+    "input" : "0fc5374d-7b6f-4700-97a5-146b8d53de4c"
+  }, {
+    "source" : "484342b7-9391-4d49-9beb-e8ec63d9904b",
+    "output" : "a05b066f-402c-4a3d-b17b-9976ccd0bdaf",
+    "target" : "d2a35528-e13d-4f4f-8128-1ef7b3f6bf42",
+    "input" : "ce5fccca-f419-4494-ab90-29b65585861f"
+  }, {
+    "source" : "484342b7-9391-4d49-9beb-e8ec63d9904b",
+    "output" : "ed025ea0-9288-49c9-8d6f-ac7e06038ddd",
+    "target" : "d2a35528-e13d-4f4f-8128-1ef7b3f6bf42",
+    "input" : "1a8ab6cc-1197-46da-b4d5-0f837132ed7d"
+  }, {
+    "source" : "d2a35528-e13d-4f4f-8128-1ef7b3f6bf42",
+    "output" : "35a9f239-d84e-429b-91e1-1d578b89e637",
+    "target" : "005b870d-1049-4f8e-8d0a-e7ef4c1e71b5",
+    "input" : "014c61f6-6a28-494f-8b1a-8da2b680fd77"
+  } ],
+  "labels" : "[{\"identifier\":\"04fd45fb-d926-4639-93b9-32f785414f0a\",\"headerText\":\"\\uD83D\\uDCD6 Literature research (8)\",\"text\":\"In the \\\"Material\\\" directory you will find \\\"CPACS_Article.pdf\\\". Open it and take a closer look at how a wing is parameterized in CPACS. What is the meaning of:\\r\\n- segments\\r\\n- sections\\r\\n- elements\",\"location\":\"1422:432\",\"size\":\"248:208\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:255:128\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"8\"},{\"identifier\":\"33ca9348-d256-4209-bed8-d14ee8a98dfa\",\"headerText\":\"Evaluation (6)\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n\\r\\nTiGL-Viewer offers a simple way of evaluating the analysis. Take a close look at the wing geometry from all sides. Change the inputs and evaluate the changes to the geometry.\",\"location\":\"920:240\",\"size\":\"241:281\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:128:192\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"6\"},{\"identifier\":\"4370e763-ec15-4908-b5d7-c1c68cc05c19\",\"headerText\":\"\\uD83D\\uDCD6 Literature research (2)\",\"text\":\"What do typical airplane wings look like? Can you find any striking differences between the wings of comparatively slow and fast airplanes?\",\"location\":\"93:300\",\"size\":\"248:157\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:255:128\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"2\"},{\"identifier\":\"5487fe3f-45b8-4e18-b952-a9f38c490910\",\"headerText\":\"Aircraft Design\",\"text\":\"\",\"location\":\"720:240\",\"size\":\"181:161\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:128:255\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"5\"},{\"identifier\":\"57627929-d5e3-4530-b3b5-38c5e6850043\",\"headerText\":\"\\uD83D\\uDCD6 Literature research (1)\",\"text\":\"Find out details about the Pilatus P-3 by searching online.\",\"location\":\"93:185\",\"size\":\"248:96\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:255:128\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"9\"},{\"identifier\":\"5cb3f689-bcfe-475b-8dbb-d6b08b0bb332\",\"headerText\":\"Input (5)\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\nFirst of all, we need to provide the aircraft designer with a few inputs. In our case:\\r\\n- Wing area\\r\\n- Aspect ratio\",\"location\":\"440:260\",\"size\":\"221:281\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"1\"},{\"identifier\":\"5ef14d50-7443-4151-92bf-04b266ce928a\",\"headerText\":\"\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n(7) What does TiGL Viewer actually do? The tool reads a file. This output provider saves the file under 01_results. Open it by double-clicking and take a look at the parameterization. Do you recognize how a wing is structured?\",\"location\":\"720:420\",\"size\":\"190:283\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:128:192\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"7\"},{\"identifier\":\"7dc3dc1d-9221-40a6-b74f-1ebf30a2f966\",\"headerText\":\"\\uD83D\\uDCD6 Literature research (3)\",\"text\":\"How is the \\\"wing area\\\" of an aircraft defined? Hint: search the Internet for the keywords \\\"Nasa Wing Area\\\".\",\"location\":\"93:472\",\"size\":\"248:132\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:255:128\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"3\"},{\"identifier\":\"90812508-cc83-4836-aeb8-b5b45caf7721\",\"headerText\":\"Aircraft Designer\",\"text\":\"The first step of an aircraft design typically consists of an aircraft designer making an initial geometric design of an aircraft. In our example, this is represented by the \\\"Aircraft Designer\\\" tool, even if we limit ourselves to a wing at this point for the sake of simplicity.\",\"location\":\"377:28\",\"size\":\"1005:129\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"0\"},{\"identifier\":\"bd57ac78-0158-44f1-884c-67555486b862\",\"headerText\":\"\\uD83D\\uDCD6 Literature research (4)\",\"text\":\"How is the \\\"aspect ratio\\\" of a wing described? Do a little internet research here too. Alternatively, you can see if there is an interesting aircraft design book on the shelves of the institute that you can research. Feel free to ask a colleague present.\",\"location\":\"1422:183\",\"size\":\"248:232\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:255:128\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"4\"}]"
+}
