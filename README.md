@@ -1,4 +1,4 @@
-# CPACS Student Tutorials
+# CPACS-RCE-Tutorials
 
 Hands-on tutorials for collaborative aircraft design with [CPACS](https://cpacs.de) and the
 workflow environment [RCE](https://rcenvironment.de). Four small Python tools (aircraft designer,
@@ -29,8 +29,8 @@ Open a new terminal afterwards.
 **2. Get the tutorials and install the tools**
 
 ```bash
-git clone --recursive <repository-url>
-cd cpacs-student-tutorials
+git clone https://github.com/DLR-SL/CPACS-RCE-Tutorials.git
+cd CPACS-RCE-Tutorials
 pixi install           # Python + TiXI + TiGL (large download, ~3 GB on disk)
 pixi run test          # optional: checks all four tools
 ```

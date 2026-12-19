@@ -52,7 +52,7 @@ def main():
     pattern = os.path.join(REPO, "tools", "*", "integration", "tools", "common", "*", "configuration.json")
     configs = sorted(glob.glob(pattern))
     if not configs:
-        sys.exit("No tool integrations found. Did you clone with --recursive?")
+        sys.exit("No tool integrations found below tools/. Is this the repository root?")
 
     for path in configs:
         src_dir = os.path.dirname(path)

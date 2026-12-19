@@ -1,5 +1,5 @@
 [workspace]
-name = "cpacs-student-tutorials"
+name = "cpacs-rce-tutorials"
 description = "CPACS/RCE student tutorials: Python tools and RCE workflows"
 channels = ["conda-forge"]
 platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
