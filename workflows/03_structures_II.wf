@@ -1,7 +1,7 @@
 {
   "identifier" : "ace452a0-26d5-479d-a6e9-263f8d36a0b1",
   "workflowVersion" : "5",
-  "name" : "03_Structures_2025-02-26_10:56:56_08",
+  "name" : "03_structures_II",
   "nodes" : [ {
     "identifier" : "364433d2-7f11-4628-a76c-e4bb7444ddf3",
     "name" : "AC Designer",
@@ -43,7 +43,7 @@
     },
     "configuration" : {
       "pythonExecutionPath" : "${pythonExecutionPath}",
-      "script" : "area = RCE.read_input(\"area\")\r\naspectRatio = RCE.read_input(\"aspectRatio\")\r\nmass = RCE.read_input(\"mass\")\r\n\r\nprint(\"=\"*25, \"Evaluation\", \"=\"*25)\r\nprint(\"Area: %.2f, Aspect Ratio: %.2f => Mass: %.2f\"%(area, aspectRatio, mass))\r\n",
+      "script" : "area = RCE.read_input(\"area\")\r\naspectRatio = RCE.read_input(\"aspectRatio\")\r\nmass = RCE.read_input(\"mass\")\r\n\r\nprint(\"=\" * 25 + \" Evaluation \" + \"=\" * 25)\r\nprint(\"Area: %.2f, Aspect Ratio: %.2f => Mass: %.2f\"%(area, aspectRatio, mass))\r\n",
       "scriptLanguage" : "Jython",
       "storeComponentHistoryData" : "true",
       "usageOfScript" : "NEW"
@@ -96,7 +96,7 @@
       "epIdentifier" : "default",
       "datatype" : "FileReference",
       "metadata" : {
-        "startValue" : "PC3/input/cpacs_input.xml"
+        "startValue" : "CPACS-RCE-Tutorials/input/cpacs_input.xml"
       }
     } ]
   }, {
@@ -111,18 +111,18 @@
       "name" : "Input Provider"
     },
     "configuration" : {
-      "area" : "${area}",
-      "area_datatype_799ef365" : "float",
-      "storeComponentHistoryData" : "true"
+      "storeComponentHistoryData" : "true",
+      "wingArea" : "${wingArea}",
+      "wingArea_datatype_799ef365" : "float"
     },
     "dynamicOutputs" : [ {
       "identifier" : "86f1e064-d975-4919-a69d-30bb699baaae",
-      "name" : "area",
+      "name" : "wingArea",
       "epIdentifier" : "default",
       "datatype" : "Float",
       "metadata" : {
         "fileSourceType" : "atWorkflowStart",
-        "startValue" : "${span}"
+        "startValue" : "${wingArea}"
       }
     }, {
       "identifier" : "26aa03c3-1155-4a47-96f9-5a2cf2f6bcb4",
@@ -236,7 +236,7 @@
     } ]
   }, {
     "identifier" : "26c0bde4-d772-41e0-95fa-41c5a6ed47e0",
-    "name" : "XML Values",
+    "name" : "Read Mass",
     "location" : "1060:580",
     "zIndex" : "2",
     "active" : "true",
@@ -269,7 +269,7 @@
     } ]
   }, {
     "identifier" : "ee57d3ab-0872-430c-9e3b-93af661d4f00",
-    "name" : "XML Values (1)",
+    "name" : "Write Inputs to CPACS",
     "location" : "600:580",
     "zIndex" : "7",
     "active" : "true",
@@ -292,7 +292,7 @@
     } ],
     "dynamicInputs" : [ {
       "identifier" : "37f64c03-fbfb-4c07-8ef3-25eaa5b6e35f",
-      "name" : "create_massBeakdown",
+      "name" : "createMassBreakdown",
       "epIdentifier" : "default",
       "datatype" : "Boolean",
       "metadata" : {
@@ -389,5 +389,5 @@
     "input" : "45066408-9565-46ba-91cd-91128ebadc30"
   } ],
   "bendpoints" : "[{\"source\":\"1376f8f3-9ed3-43c8-865b-f1e4f01baae3\",\"target\":\"ee57d3ab-0872-430c-9e3b-93af661d4f00\",\"coordinates\":\"400:360,400:700,620:700\"},{\"source\":\"3eef596d-f5a3-4b84-8d44-6c458ed9330a\",\"target\":\"9f486513-ce15-436f-a42b-a30f02510097\",\"coordinates\":\"1160:520\"},{\"source\":\"26c0bde4-d772-41e0-95fa-41c5a6ed47e0\",\"target\":\"1376f8f3-9ed3-43c8-865b-f1e4f01baae3\",\"coordinates\":\"1080:360\"},{\"source\":\"1376f8f3-9ed3-43c8-865b-f1e4f01baae3\",\"target\":\"9f486513-ce15-436f-a42b-a30f02510097\",\"coordinates\":\"1160:360\"}]",
-  "labels" : "[{\"identifier\":\"803ff8b1-cb1f-4898-8595-d8b37d2e4913\",\"headerText\":\"Structural weight (Part II)\",\"text\":\"Vary the span and aspect ratio. Choose only meaningful values by evaluating the aircraft design with TiGL viewer.\\r\\n\\r\\n1) Click \\\"Parametric Study\\\" -> set output values\\r\\n2) Click \\\"execute workflow\\\"\\r\\n3) Enter meaningful value for wing surface\\r\\n4) Click \\\"Pause\\\" to pause the workflow\\r\\n5) Click \\\"Parametric Study\\\" -> a new tab appears next to TiGLViewer -> open it\\r\\n6) Set trace: \\\"name\\\": \\\"mass\\\", \\\"XAxis\\\": Design variable (=aspect ratio), \\\"YAxis\\\": mass\\r\\n7) Click \\\"Resume\\\" to continue workflow\\r\\n8) Inspect the mass increase due to increase of aspect ratio\\r\\n\",\"location\":\"403:11\",\"size\":\"1005:247\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"1\"},{\"identifier\":\"93d3e9c3-d925-4419-a8c7-c7f338a44a42\",\"headerText\":\"\",\"text\":\"Structural Weight\",\"location\":\"879:525\",\"size\":\"124:170\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:128:255\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"4\"},{\"identifier\":\"a72e8eaa-65bc-4256-abd9-5ba3bb25ebcd\",\"headerText\":\"\",\"text\":\"Evaluation\",\"location\":\"1035:529\",\"size\":\"195:162\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:128:192\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"5\"},{\"identifier\":\"bf0436b4-1deb-4e74-a5e8-2d0c842a5d15\",\"headerText\":\"Input: wing area\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n(2) Set a fixed value for wing area.\",\"location\":\"454:480\",\"size\":\"249:201\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"0\"},{\"identifier\":\"c08273d2-79f0-423c-b44f-a94a1da166a0\",\"headerText\":\"Input: aspect ratio\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n(1) Create a parameter study for aspect ratio from 5 to 25\",\"location\":\"454:280\",\"size\":\"264:181\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"2\"},{\"identifier\":\"cf5fb36e-6e34-46a0-bda8-80ba3523e885\",\"headerText\":\"\",\"text\":\"Aircraft Design\",\"location\":\"711:525\",\"size\":\"160:270\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:128:255\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"3\"}]"
+  "labels" : "[{\"identifier\":\"803ff8b1-cb1f-4898-8595-d8b37d2e4913\",\"headerText\":\"Structural weight (Part II)\",\"text\":\"Keep the wing area fixed and let the parametric study vary the aspect ratio.\\r\\n\\r\\n1) Click \\\"Parametric Study\\\" -> set output values\\r\\n2) Click \\\"execute workflow\\\"\\r\\n3) Enter a value for the wing area (e.g. 15 m\\u00b2)\\r\\n4) Click \\\"Pause\\\" to pause the workflow\\r\\n5) Click \\\"Parametric Study\\\" -> a new tab appears next to TiGLViewer -> open it\\r\\n6) Set trace: \\\"name\\\": \\\"mass\\\", \\\"XAxis\\\": Design variable (=aspect ratio), \\\"YAxis\\\": mass\\r\\n7) Click \\\"Resume\\\" to continue workflow\\r\\n8) Inspect the mass increase due to increase of aspect ratio\\r\\n\",\"location\":\"403:11\",\"size\":\"1005:247\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"1\"},{\"identifier\":\"93d3e9c3-d925-4419-a8c7-c7f338a44a42\",\"headerText\":\"\",\"text\":\"Structural Weight\",\"location\":\"879:525\",\"size\":\"124:170\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:128:255\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"4\"},{\"identifier\":\"a72e8eaa-65bc-4256-abd9-5ba3bb25ebcd\",\"headerText\":\"\",\"text\":\"Evaluation\",\"location\":\"1035:529\",\"size\":\"195:162\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"255:128:192\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"5\"},{\"identifier\":\"bf0436b4-1deb-4e74-a5e8-2d0c842a5d15\",\"headerText\":\"Input: wing area\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n(2) Set a fixed value for wing area.\",\"location\":\"454:480\",\"size\":\"249:201\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"0\"},{\"identifier\":\"c08273d2-79f0-423c-b44f-a94a1da166a0\",\"headerText\":\"Input: aspect ratio\",\"text\":\"\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n(1) Create a parameter study for aspect ratio from 5 to 30\",\"location\":\"454:280\",\"size\":\"264:181\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"2\"},{\"identifier\":\"cf5fb36e-6e34-46a0-bda8-80ba3523e885\",\"headerText\":\"\",\"text\":\"Aircraft Design\",\"location\":\"711:525\",\"size\":\"160:270\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:128:255\",\"labelPosition\":\"BOTTOMLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"3\"}]"
 }

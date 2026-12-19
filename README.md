@@ -51,18 +51,18 @@ whenever you move the repository folder.
 
 **5. Open the workflows**
 
-In RCE: *File → Import… → General → Existing Projects into Workspace*, select `workflows/PC3`,
-finish. The project `PC3` now shows up in the Project Explorer.
+In RCE: *File → Import… → General → Existing Projects into Workspace*, select the folder `workflows`
+of this repository, finish. The project `CPACS-RCE-Tutorials` now shows up in the Project Explorer.
 
 ## Tutorials
 
 | Workflow | You learn | Start values asked at start |
 |---|---|---|
 | `01_simple_design.wf` | run a single tool, inspect the geometry in TiGL Viewer | wing area, aspect ratio |
-| `02_DOE.wf` | design of experiments (Monte Carlo, 20 samples) | – |
+| `02_DOE.wf` | design of experiments (Monte Carlo, 20 samples of wing area and aspect ratio) | – |
 | `03_structures_I.wf` | chain two tools, read results with *XML Values* | wing area, aspect ratio |
 | `03_structures_II.wf` | parametric study of the structural mass | wing area |
-| `04_aerodynamics.wf` | aerodynamic coefficients over the aspect ratio | wing area, altitude, velocity, masses |
+| `04_aerodynamics.wf` | lift-to-drag ratio over the aspect ratio (parametric study) | wing area, altitude, velocity, masses |
 | `05_performance_I.wf` | the full chain: range of the aircraft | aspect ratio, wing area, altitude, velocity, masses |
 | `05_performance_II.wf` | parametric study of the range | wing area, altitude, velocity, masses |
 
@@ -70,17 +70,19 @@ Recommended start values for a realistic two-seat motor glider: wing area 15 m²
 altitude 500 m, velocity 40 m/s, payload 200 kg, fuel 70 kg. The models behind the tools and
 the expected results are explained in [docs/physics.md](docs/physics.md).
 
-Double-click a workflow, press *Execute* (green arrow) and enter the start values. Results are written
-to `workflows/PC3/0X_results/`; every run is also available in RCE's *Data Management Browser*.
+Double-click a workflow, press *Execute* (green arrow) and enter the start values. The tasks are written
+on the workflow canvas. Text output of the tools and of the *Evaluation* scripts appears in the
+*Workflow Console*. CPACS results are written to `workflows/0X_results/`; every run is also available
+in RCE's *Data Management Browser*.
 
-Background on CPACS: `workflows/PC3/Material/`.
+Background on CPACS: `workflows/Material/`.
 
 ## Troubleshooting
 
 | Symptom | Cause / fix |
 |---|---|
 | Tool missing in the palette | run `pixi run install-rce-tools` again; check that RCE uses the profile `default` |
-| `Given project not found: PC3` | the project was not imported (step 5) |
+| `Given project not found: CPACS-RCE-Tutorials` or `could not be found` | the project was not imported (step 5) |
 | Tool fails with `pixi: not found` | RCE was started before pixi was installed: restart RCE |
 | Workflow shows *unknown component* | an older RCE version or tool names were changed; do not rename the tools |
 

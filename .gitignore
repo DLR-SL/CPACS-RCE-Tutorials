@@ -186,3 +186,7 @@ pyrightconfig.json
 # pixi environments
 .pixi/
 *.egg-info
+
+# Written by RCE when running the workflows
+workflows/*_results/
+workflows/logs/

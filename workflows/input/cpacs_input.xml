@@ -8,17 +8,17 @@
           <version>1.2.3</version>
           <acDesigner xmlns="http://www.cpacs.de/acDesigner" schemaVersion="1.0">
 	          <geometry>
-	              <wingArea></wingArea>
-	              <aspectRatio></aspectRatio>
+	              <wingArea>15</wingArea>
+	              <aspectRatio>20</aspectRatio>
 	          </geometry>
 	          <masses>
-	              <fuel>175</fuel>
-	              <payload>250</payload>
+	              <fuel>70</fuel>
+	              <payload>200</payload>
 	              <createMassBreakdown>false</createMassBreakdown>
 	          </masses>
 	          <operation>
 	              <altitude>500</altitude>
-	              <velocity>0.1</velocity>
+	              <velocity>40</velocity>
 	              <createAeroMap>false</createAeroMap>
 	          </operation>
           </acDesigner>

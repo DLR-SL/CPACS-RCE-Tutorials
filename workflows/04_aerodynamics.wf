@@ -1,7 +1,7 @@
 {
   "identifier" : "6867a221-b6cd-475b-8dbc-d3f58e62a5e1",
   "workflowVersion" : "5",
-  "name" : "04_aerodynamics_2025-02-27_16:47:26_29",
+  "name" : "04_aerodynamics",
   "nodes" : [ {
     "identifier" : "adcc2f6a-ca17-46b8-ae9a-3cc60cffbbde",
     "name" : "AC Designer",
@@ -59,7 +59,7 @@
       }
     }, {
       "identifier" : "d0753429-a48f-4f22-831c-a02cddcd80e8",
-      "name" : "create_aeroMap",
+      "name" : "createAeroMap",
       "epIdentifier" : "default",
       "datatype" : "Boolean",
       "metadata" : {
@@ -105,7 +105,7 @@
     } ]
   }, {
     "identifier" : "02a3925b-4786-4024-b6f4-14f1450ba311",
-    "name" : "Copy of OAD Inputs",
+    "name" : "OAD Inputs",
     "location" : "320:520",
     "zIndex" : "10",
     "active" : "true",
@@ -115,23 +115,23 @@
       "name" : "Input Provider"
     },
     "configuration" : {
-      "area" : "${area}",
-      "area_datatype_799ef365" : "float",
-      "storeComponentHistoryData" : "true"
+      "storeComponentHistoryData" : "true",
+      "wingArea" : "${wingArea}",
+      "wingArea_datatype_799ef365" : "float"
     },
     "dynamicOutputs" : [ {
       "identifier" : "250d0b53-a788-4510-9118-244e132d9771",
-      "name" : "area",
+      "name" : "wingArea",
       "epIdentifier" : "default",
       "datatype" : "Float",
       "metadata" : {
         "fileSourceType" : "atWorkflowStart",
-        "startValue" : "${aspectRatio}"
+        "startValue" : "${wingArea}"
       }
     } ]
   }, {
     "identifier" : "8250c1fb-d338-434a-82b4-d821cc6cc90e",
-    "name" : "Copy of XML Values",
+    "name" : "Read CL and CD",
     "location" : "1100:380",
     "zIndex" : "3",
     "active" : "true",
@@ -172,7 +172,7 @@
     } ]
   }, {
     "identifier" : "e628da82-7c29-4ab7-9e53-4f89cac5ff78",
-    "name" : "Copy of XML Values (1)",
+    "name" : "Write Inputs to CPACS",
     "location" : "520:380",
     "zIndex" : "11",
     "active" : "true",
@@ -205,7 +205,7 @@
       }
     }, {
       "identifier" : "f08dc8a5-7695-4ef7-aa23-ee862ef8329b",
-      "name" : "create_aeroMap",
+      "name" : "createAeroMap",
       "epIdentifier" : "default",
       "datatype" : "Boolean",
       "metadata" : {
@@ -215,7 +215,7 @@
       }
     }, {
       "identifier" : "0756d85b-0ab6-41a3-b1af-ad3d0eeb3d0a",
-      "name" : "create_massBeakdown",
+      "name" : "createMassBreakdown",
       "epIdentifier" : "default",
       "datatype" : "Boolean",
       "metadata" : {
@@ -292,7 +292,7 @@
     },
     "configuration" : {
       "pythonExecutionPath" : "${pythonExecutionPath}",
-      "script" : "area = RCE.read_input(\"area\")\r\naspectRatio = RCE.read_input(\"aspectRatio\")\r\n\r\naltitude = RCE.read_input(\"altitude\")\r\nvelocity = RCE.read_input(\"velocity\")\r\n\r\ncl = RCE.read_input(\"cl\")\r\ncd = RCE.read_input(\"cd\")\r\n\r\nprint(\"=\"*25, \"Evaluation\", \"=\"*25)\r\nprint(\"Area: %.2f, Aspect Ratio: %.2f, Altitude: %.2f, Velocity: %.2f => CL: %.2f, CD: %.2f => CL/CD: %.2f\"%(area, aspectRatio, altitude, velocity, cl, cd, cl/cd))\r\n\r\nRCE.write_output(\"cl_cd\",cl/cd)\r\n\r\n",
+      "script" : "area = RCE.read_input(\"area\")\r\naspectRatio = RCE.read_input(\"aspectRatio\")\r\n\r\naltitude = RCE.read_input(\"altitude\")\r\nvelocity = RCE.read_input(\"velocity\")\r\n\r\ncl = RCE.read_input(\"cl\")\r\ncd = RCE.read_input(\"cd\")\r\n\r\nprint(\"=\" * 25 + \" Evaluation \" + \"=\" * 25)\r\nprint(\"Area: %.2f, Aspect Ratio: %.2f, Altitude: %.2f, Velocity: %.2f => CL: %.2f, CD: %.2f => CL/CD: %.2f\"%(area, aspectRatio, altitude, velocity, cl, cd, cl/cd))\r\n\r\nRCE.write_output(\"cl_cd\",cl/cd)\r\n\r\n",
       "scriptLanguage" : "Jython",
       "storeComponentHistoryData" : "true",
       "usageOfScript" : "NEW"
@@ -378,7 +378,7 @@
       "epIdentifier" : "default",
       "datatype" : "FileReference",
       "metadata" : {
-        "startValue" : "PC3/input/cpacs_input.xml"
+        "startValue" : "CPACS-RCE-Tutorials/input/cpacs_input.xml"
       }
     } ]
   }, {
@@ -386,7 +386,7 @@
     "name" : "Output Writer",
     "location" : "960:500",
     "zIndex" : "1",
-    "active" : "false",
+    "active" : "true",
     "component" : {
       "identifier" : "de.rcenvironment.outputwriter",
       "version" : "2.1",
@@ -396,7 +396,7 @@
       "OWWritePath" : "${targetRootFolder}",
       "OverwriteFilesAndDirs" : "true",
       "SelectRootOnWorkflowStart" : "false",
-      "SelectedRoot" : "D:\\Entwicklung\\SchoolInternRCE\\workflows\\PC3",
+      "SelectedRoot" : "${dir:workspace}/CPACS-RCE-Tutorials",
       "outputLocations" : "{}",
       "storeComponentHistoryData" : "true"
     },
@@ -407,7 +407,7 @@
       "group" : "write",
       "datatype" : "FileReference",
       "metadata" : {
-        "filename" : "result_aero_[Timestamp at workflow start].xml",
+        "filename" : "result_aero_[Timestamp at workflow start]_[Execution count].xml",
         "folderForSaving" : "[root]\\04_results",
         "inputExecutionConstraint_4aae3eea" : "Required",
         "inputHandling_73b1056e" : "Queue"
@@ -461,7 +461,7 @@
       "metadata" : {
         "FromValue" : "5",
         "StepSize" : "1",
-        "ToValue" : "25",
+        "ToValue" : "30",
         "UseInputAsFromValue" : "false",
         "UseInputAsStepSizeValue" : "false",
         "UseInputAsToValue" : "false",
@@ -544,7 +544,7 @@
     },
     "dynamicOutputs" : [ {
       "identifier" : "ca45496b-3804-4301-b1f8-3e2c8a68f071",
-      "name" : "create_massBreakdown",
+      "name" : "createMassBreakdown",
       "epIdentifier" : "default",
       "datatype" : "Boolean",
       "metadata" : {
@@ -557,7 +557,7 @@
       "datatype" : "Float",
       "metadata" : {
         "fileSourceType" : "atWorkflowStart",
-        "startValue" : "${weight_fuel}"
+        "startValue" : "${fuel_mass}"
       }
     }, {
       "identifier" : "32f4f857-2ea8-40f3-82ef-e6e6b6bc6609",
@@ -566,12 +566,12 @@
       "datatype" : "Float",
       "metadata" : {
         "fileSourceType" : "atWorkflowStart",
-        "startValue" : "${weight_payload}"
+        "startValue" : "${payload_mass}"
       }
     } ]
   }, {
     "identifier" : "42411789-ea6b-40dd-99a9-0ecd85854a40",
-    "name" : "XML Values (1)",
+    "name" : "Read Mass",
     "location" : "880:381",
     "zIndex" : "5",
     "active" : "true",
@@ -725,5 +725,5 @@
     "input" : "7cb05ead-bf07-4bf9-b643-6741e7badb15"
   } ],
   "bendpoints" : "[{\"source\":\"02a3925b-4786-4024-b6f4-14f1450ba311\",\"target\":\"e628da82-7c29-4ab7-9e53-4f89cac5ff78\",\"coordinates\":\"340:480,540:480\"},{\"source\":\"42411789-ea6b-40dd-99a9-0ecd85854a40\",\"target\":\"b342df51-98b6-46f5-8639-02f59eee16c5\",\"coordinates\":\"900:280,640:280\"},{\"source\":\"3fd511a6-4c9e-4825-8870-3e9a191fcdff\",\"target\":\"e628da82-7c29-4ab7-9e53-4f89cac5ff78\",\"coordinates\":\"440:480,540:480\"},{\"source\":\"02a3925b-4786-4024-b6f4-14f1450ba311\",\"target\":\"b58f9417-b80c-4a54-a53a-5cc144d79bf8\",\"coordinates\":\"340:620,1220:620\"},{\"source\":\"b342df51-98b6-46f5-8639-02f59eee16c5\",\"target\":\"b58f9417-b80c-4a54-a53a-5cc144d79bf8\",\"coordinates\":\"1220:280\"},{\"source\":\"6eea1566-c79d-4387-a7a1-be7d044a7fc0\",\"target\":\"b58f9417-b80c-4a54-a53a-5cc144d79bf8\",\"coordinates\":\"540:620,1220:620\"},{\"source\":\"b58f9417-b80c-4a54-a53a-5cc144d79bf8\",\"target\":\"b342df51-98b6-46f5-8639-02f59eee16c5\",\"coordinates\":\"1220:280\"}]",
-  "labels" : "[{\"identifier\":\"0f7f4acb-68c8-4c75-bd55-159c0a5759a8\",\"headerText\":\"\",\"text\":\"Geometry\",\"location\":\"301:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"2\"},{\"identifier\":\"94483d05-ab54-40ed-9744-9318ed3e6ce0\",\"headerText\":\"\",\"text\":\"Operation\",\"location\":\"507:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"1\"},{\"identifier\":\"bbeb60c0-bf89-4d5c-be3a-911d82a5e2a9\",\"headerText\":\"\",\"text\":\"Initial file\",\"location\":\"407:361\",\"size\":\"83:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"0\"},{\"identifier\":\"ce5edecd-be14-4abc-b022-ab4ba764fab7\",\"headerText\":\"\",\"text\":\"Masses\",\"location\":\"402:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"3\"}]"
+  "labels" : "[{\"identifier\":\"0f7f4acb-68c8-4c75-bd55-159c0a5759a8\",\"headerText\":\"\",\"text\":\"Geometry\",\"location\":\"301:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"2\"},{\"identifier\":\"94483d05-ab54-40ed-9744-9318ed3e6ce0\",\"headerText\":\"\",\"text\":\"Operation\",\"location\":\"507:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"1\"},{\"identifier\":\"bbeb60c0-bf89-4d5c-be3a-911d82a5e2a9\",\"headerText\":\"\",\"text\":\"Initial file\",\"location\":\"407:361\",\"size\":\"83:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"0\"},{\"identifier\":\"ce5edecd-be14-4abc-b022-ab4ba764fab7\",\"headerText\":\"\",\"text\":\"Masses\",\"location\":\"402:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"3\"},{\"identifier\":\"a11dc7f6-cad2-4f5e-80ba-27796aac6d9e\",\"headerText\":\"Aerodynamics\",\"text\":\"The parametric study varies the aspect ratio from 5 to 30 for a fixed wing area. For every step, \\\"Evaluation\\\" prints the lift coefficient CL, the drag coefficient CD and the lift-to-drag ratio L/D.\\r\\n1) Click \\\"execute workflow\\\" and enter the start values, e.g. wing area 15 m\\u00b2, altitude 500 m, velocity 40 m/s, payload 200 kg, fuel 70 kg\\r\\n2) Open the \\\"Workflow Console\\\" and look for the output of \\\"Evaluation\\\"\\r\\n3) How does L/D change with the aspect ratio? Why? Hint: look up \\\"induced drag\\\".\\r\\n4) Run it again with a velocity of 25 m/s. What happens to CL? Look for a warning in the console.\\r\\nThe CPACS files are saved under 04_results.\",\"location\":\"300:20\",\"size\":\"1005:144\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"4\"}]"
 }
