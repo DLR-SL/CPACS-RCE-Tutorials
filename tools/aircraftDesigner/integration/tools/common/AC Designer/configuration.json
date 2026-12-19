@@ -1,55 +1,61 @@
 {
-  "commandScriptLinux" : "",
-  "commandScriptWindows" : "C:\\ProgramData\\mambaforge_24.3.0.0\\Scripts\\activate.bat cpacs\r\n\r\npython \"${dir:tool}\"/main.py --toolspecific_file=\"${in:XML_in}\" --output_file=\"cpacs_out.xml\"\r\n",
-  "copyToolBehavior" : "never",
-  "deleteWorkingDirectoriesAfterWorkflowExecution" : false,
-  "deleteWorkingDirectoriesKeepOnErrorOnce" : false,
-  "deleteWorkingDirectoriesNever" : true,
-  "documentationFilePath" : "",
-  "enableCommandScriptWindows" : true,
-  "groupName" : "TutorialTools",
-  "iconHash" : "6545047b76c6396bc31dd9b378a334f4",
-  "iconModified" : 1737733641217,
-  "imitationScript" : "",
-  "imitationToolOutputFilename" : "",
-  "inputs" : [ {
-    "inputHandling" : "Single:Queue",
-    "endpointFileName" : "",
-    "endpointDataType" : "FileReference",
-    "defaultInputExecutionConstraint" : "RequiredIfConnected",
-    "endpointName" : "XML_in",
-    "defaultInputHandling" : "Single",
-    "inputExecutionConstraint" : "RequiredIfConnected",
-    "endpointFolder" : "Input folder"
-  } ],
-  "integrationType" : "Common",
-  "isActive" : true,
-  "launchSettings" : [ {
-    "limitInstallationInstancesNumber" : "10",
-    "limitInstallationInstances" : "false",
-    "rootWorkingDirectory" : "",
-    "host" : "RCE",
-    "toolDirectory" : "D:\\Entwicklung\\SchoolInternRCE\\tools\\aircraftDesigner",
-    "version" : "1.0"
-  } ],
-  "outputs" : [ {
-    "inputHandling" : "-",
-    "endpointFileName" : "",
-    "endpointDataType" : "FileReference",
-    "endpointName" : "XML_out",
-    "inputExecutionConstraint" : "-",
-    "endpointFolder" : ""
-  } ],
-  "postScript" : "RCE.write_output(\"XML_out\", \"cpacs_out.xml\")\r\n",
-  "preScript" : "src = \"${dir:tool}/resources\"\r\ndst = \"${dir:working}/resources\"\r\n\r\nif not os.path.exists(dst):\r\n    shutil.copytree(src, dst)\n\n",
-  "toolDescription" : "",
-  "toolIconPath" : "icon.png",
-  "toolIntegrationVersion" : 1,
-  "toolIntegratorE-Mail" : "marko.alder@dlr.de",
-  "toolIntegratorName" : "Marko Alder",
-  "toolName" : "AC Designer",
-  "toolProperties" : {
-    "Default" : { }
+  "commandScriptLinux": "",
+  "commandScriptWindows": "C:\\ProgramData\\mambaforge_24.3.0.0\\Scripts\\activate.bat cpacs\r\n\r\npython \"${dir:tool}\"/main.py --toolspecific_file=\"${in:XML_in}\" --output_file=\"cpacs_out.xml\"\r\n",
+  "copyToolBehavior": "never",
+  "deleteWorkingDirectoriesAfterWorkflowExecution": true,
+  "deleteWorkingDirectoriesKeepOnErrorOnce": false,
+  "deleteWorkingDirectoriesNever": false,
+  "documentationFilePath": "",
+  "enableCommandScriptWindows": true,
+  "groupName": "TutorialTools",
+  "iconHash": "6545047b76c6396bc31dd9b378a334f4",
+  "iconModified": 1737733641217,
+  "imitationScript": "",
+  "imitationToolOutputFilename": "",
+  "inputs": [
+    {
+      "inputHandling": "Single:Queue",
+      "endpointFileName": "",
+      "endpointDataType": "FileReference",
+      "defaultInputExecutionConstraint": "RequiredIfConnected",
+      "endpointName": "XML_in",
+      "defaultInputHandling": "Single",
+      "inputExecutionConstraint": "RequiredIfConnected",
+      "endpointFolder": "Input folder"
+    }
+  ],
+  "integrationType": "Common",
+  "isActive": true,
+  "launchSettings": [
+    {
+      "limitInstallationInstancesNumber": "10",
+      "limitInstallationInstances": "false",
+      "rootWorkingDirectory": "",
+      "host": "RCE",
+      "toolDirectory": "D:\\Entwicklung\\SchoolInternRCE\\tools\\aircraftDesigner",
+      "version": "1.0"
+    }
+  ],
+  "outputs": [
+    {
+      "inputHandling": "-",
+      "endpointFileName": "",
+      "endpointDataType": "FileReference",
+      "endpointName": "XML_out",
+      "inputExecutionConstraint": "-",
+      "endpointFolder": ""
+    }
+  ],
+  "postScript": "RCE.write_output(\"XML_out\", \"cpacs_out.xml\")\r\n",
+  "preScript": "",
+  "toolDescription": "",
+  "toolIconPath": "logo.png",
+  "toolIntegrationVersion": 1,
+  "toolIntegratorE-Mail": "marko.alder@dlr.de",
+  "toolIntegratorName": "Marko Alder",
+  "toolName": "AC Designer",
+  "toolProperties": {
+    "Default": {}
   },
-  "uploadIcon" : true
+  "uploadIcon": true
 }

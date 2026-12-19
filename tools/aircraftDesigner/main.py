@@ -43,7 +43,9 @@ class AircraftDesigner:
             raise RuntimeError(f"TiXI could not load {self.input_file}! Error: {e}")
 
         # Load resource file: CPACS file with initial aircraft model, mimicing the result of a sizing process
-        data_source = "./resources/P3-Wing-Model-VT-plus-Rudder.xml"
+        data_source = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "resources", "P3-Wing-Model-VT-plus-Rudder.xml"
+        )
         self.model_uid = "p3aircraft"
         try:
             tixi_data_source.openDocument(data_source)
