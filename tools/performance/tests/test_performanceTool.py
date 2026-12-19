@@ -1,26 +1,19 @@
-import os
 import subprocess
+import sys
+from pathlib import Path
+
+TOOL_DIR = Path(__file__).resolve().parent.parent
 
 
-def rel_location():
-    __location__ = os.path.realpath(
-        os.path.join(os.getcwd(), os.path.dirname(__file__))
+def test_performance_tool_writes_output(tmp_path):
+    """Run the tool like RCE does and check that it writes a CPACS file."""
+    test_input = TOOL_DIR / "tests" / "testData" / "test_input.xml"
+    test_output = tmp_path / "cpacs_out.xml"
+
+    subprocess.run(
+        [sys.executable, str(TOOL_DIR / "main.py"),
+         f"--cpacs_input={test_input}", f"--cpacs_output={test_output}"],
+        cwd=tmp_path,
+        check=True,
     )
-    return __location__
-
-
-def test_structureTool():
-
-    tool_dir = os.path.realpath(os.path.join(rel_location(), ".."))
-    test_input = os.path.join(tool_dir, "tests/testData/test_input.xml")
-    main_script = os.path.join(tool_dir, "main.py")
-    test_output = os.path.join(tool_dir, "cpacsIO/cpacs_out.xml")
-
-    old_cwd = os.getcwd()
-    os.chdir(tool_dir)
-
-    subprocess.run(["python", main_script, f"--cpacs_input={test_input}"], check=True)
-    assert os.path.isfile(test_output)
-    os.remove(test_output)
-
-    os.chdir(old_cwd)
+    assert test_output.is_file()

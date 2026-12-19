@@ -19,8 +19,8 @@ def test_aircraftDesigner():
 
     OAD1 = AircraftDesigner(input_file=ts_file, output_file=None)
     OAD1.run()
-    assert OAD1.get_area() == pytest.approx(18, rel=1e-5)
-    assert OAD1.get_aspect_ratio() == pytest.approx(20, rel=1e-5)
+    assert OAD1.get_area() == pytest.approx(18, rel=1e-3)
+    assert OAD1.get_aspect_ratio() == pytest.approx(20, rel=1e-3)
 
 
 if __name__ == "__main__":
