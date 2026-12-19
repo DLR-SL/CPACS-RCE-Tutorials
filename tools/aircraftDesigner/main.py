@@ -18,7 +18,7 @@ class AircraftDesigner:
 
         self.model_uid = None
         self.geometry = {"wingSpan": None, "wingArea": None, "aspectRatio": None}
-        self.masses = {"payload": None, "fuel": None, "createMassBreakdown": False}
+        self.masses = {"payload": None, "takeOffMass": None, "createMassBreakdown": False}
         self.materials = {"wing": None}
         self.operation = {
             "altitude": None,
@@ -93,7 +93,7 @@ class AircraftDesigner:
             f"/acDesigner/geometry/wingSpan"
         )
 
-        self.masses["fuel"] = self._getDoubleElement(f"/acDesigner/masses/fuel")
+        self.masses["takeOffMass"] = self._getDoubleElement(f"/acDesigner/masses/takeOffMass")
         self.masses["payload"] = self._getDoubleElement(f"/acDesigner/masses/payload")
         self.masses["createMassBreakdown"] = self._getBooleanElement(
             f"/acDesigner/masses/createMassBreakdown"
@@ -347,15 +347,16 @@ class AircraftDesigner:
 
         if self.masses["createMassBreakdown"]:
             model_xpath = self.tixi.uIDGetXPath(self.model_uid)
-            if self.masses["fuel"]:
+            if self.masses["takeOffMass"]:
+                # Maximum take-off mass; the Structures tool derives the fuel from it
                 self._addElement(
-                    model_xpath + "/analyses/massBreakdown/fuel/massDescription/mass",
-                    "%f" % self.masses["fuel"],
+                    model_xpath + "/analyses/massBreakdown/designMasses/mTOM/mass",
+                    "%f" % self.masses["takeOffMass"],
                 )
                 self.tixi.addTextAttribute(
-                    model_xpath + "/analyses/massBreakdown/fuel/massDescription",
+                    model_xpath + "/analyses/massBreakdown/designMasses/mTOM",
                     "uID",
-                    "mFuel",
+                    "mTOM",
                 )
             if self.masses["payload"]:
                 self._addElement(

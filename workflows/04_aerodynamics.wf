@@ -225,13 +225,13 @@
       }
     }, {
       "identifier" : "901fac33-d33d-46a1-a9d7-ec6435cb9758",
-      "name" : "fuel_mass",
+      "name" : "takeOffMass",
       "epIdentifier" : "default",
       "datatype" : "Float",
       "metadata" : {
         "inputExecutionConstraint_4aae3eea" : "Required",
         "inputHandling_73b1056e" : "Constant",
-        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='masses']/*[local-name()='fuel']"
+        "variable.xpath" : "//toolspecific/tool/*[local-name()='acDesigner']/*[local-name()='masses']/*[local-name()='takeOffMass']"
       }
     }, {
       "identifier" : "ef0c32f6-bd87-48f6-9a18-7c093580c2c5",
@@ -536,11 +536,11 @@
       "name" : "Input Provider"
     },
     "configuration" : {
-      "fuel_mass" : "${fuel_mass}",
-      "fuel_mass_datatype_799ef365" : "float",
       "payload_mass" : "${payload_mass}",
       "payload_mass_datatype_799ef365" : "float",
-      "storeComponentHistoryData" : "true"
+      "storeComponentHistoryData" : "true",
+      "takeOffMass" : "${takeOffMass}",
+      "takeOffMass_datatype_799ef365" : "float"
     },
     "dynamicOutputs" : [ {
       "identifier" : "ca45496b-3804-4301-b1f8-3e2c8a68f071",
@@ -552,12 +552,12 @@
       }
     }, {
       "identifier" : "87d41ee4-67bc-487f-826e-cb8403754453",
-      "name" : "fuel_mass",
+      "name" : "takeOffMass",
       "epIdentifier" : "default",
       "datatype" : "Float",
       "metadata" : {
         "fileSourceType" : "atWorkflowStart",
-        "startValue" : "${fuel_mass}"
+        "startValue" : "${takeOffMass}"
       }
     }, {
       "identifier" : "32f4f857-2ea8-40f3-82ef-e6e6b6bc6609",
@@ -725,5 +725,5 @@
     "input" : "7cb05ead-bf07-4bf9-b643-6741e7badb15"
   } ],
   "bendpoints" : "[{\"source\":\"02a3925b-4786-4024-b6f4-14f1450ba311\",\"target\":\"e628da82-7c29-4ab7-9e53-4f89cac5ff78\",\"coordinates\":\"340:480,540:480\"},{\"source\":\"42411789-ea6b-40dd-99a9-0ecd85854a40\",\"target\":\"b342df51-98b6-46f5-8639-02f59eee16c5\",\"coordinates\":\"900:280,640:280\"},{\"source\":\"3fd511a6-4c9e-4825-8870-3e9a191fcdff\",\"target\":\"e628da82-7c29-4ab7-9e53-4f89cac5ff78\",\"coordinates\":\"440:480,540:480\"},{\"source\":\"02a3925b-4786-4024-b6f4-14f1450ba311\",\"target\":\"b58f9417-b80c-4a54-a53a-5cc144d79bf8\",\"coordinates\":\"340:620,1220:620\"},{\"source\":\"b342df51-98b6-46f5-8639-02f59eee16c5\",\"target\":\"b58f9417-b80c-4a54-a53a-5cc144d79bf8\",\"coordinates\":\"1220:280\"},{\"source\":\"6eea1566-c79d-4387-a7a1-be7d044a7fc0\",\"target\":\"b58f9417-b80c-4a54-a53a-5cc144d79bf8\",\"coordinates\":\"540:620,1220:620\"},{\"source\":\"b58f9417-b80c-4a54-a53a-5cc144d79bf8\",\"target\":\"b342df51-98b6-46f5-8639-02f59eee16c5\",\"coordinates\":\"1220:280\"}]",
-  "labels" : "[{\"identifier\":\"0f7f4acb-68c8-4c75-bd55-159c0a5759a8\",\"headerText\":\"\",\"text\":\"Geometry\",\"location\":\"301:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"2\"},{\"identifier\":\"94483d05-ab54-40ed-9744-9318ed3e6ce0\",\"headerText\":\"\",\"text\":\"Operation\",\"location\":\"507:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"1\"},{\"identifier\":\"bbeb60c0-bf89-4d5c-be3a-911d82a5e2a9\",\"headerText\":\"\",\"text\":\"Initial file\",\"location\":\"407:361\",\"size\":\"83:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"0\"},{\"identifier\":\"ce5edecd-be14-4abc-b022-ab4ba764fab7\",\"headerText\":\"\",\"text\":\"Masses\",\"location\":\"402:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"3\"},{\"identifier\":\"a11dc7f6-cad2-4f5e-80ba-27796aac6d9e\",\"headerText\":\"Aerodynamics\",\"text\":\"The parametric study varies the aspect ratio from 5 to 30 for a fixed wing area. For every step, \\\"Evaluation\\\" prints the lift coefficient CL, the drag coefficient CD and the lift-to-drag ratio L/D.\\r\\n1) Click \\\"execute workflow\\\" and enter the start values, e.g. wing area 15 m\\u00b2, altitude 500 m, velocity 40 m/s, payload 200 kg, fuel 70 kg\\r\\n2) Open the \\\"Workflow Console\\\" and look for the output of \\\"Evaluation\\\"\\r\\n3) How does L/D change with the aspect ratio? Why? Hint: look up \\\"induced drag\\\".\\r\\n4) Run it again with a velocity of 25 m/s. What happens to CL? Look for a warning in the console.\\r\\nThe CPACS files are saved under 04_results.\",\"location\":\"300:20\",\"size\":\"1005:144\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"4\"}]"
+  "labels" : "[{\"identifier\":\"0f7f4acb-68c8-4c75-bd55-159c0a5759a8\",\"headerText\":\"\",\"text\":\"Geometry\",\"location\":\"301:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"2\"},{\"identifier\":\"94483d05-ab54-40ed-9744-9318ed3e6ce0\",\"headerText\":\"\",\"text\":\"Operation\",\"location\":\"507:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"1\"},{\"identifier\":\"bbeb60c0-bf89-4d5c-be3a-911d82a5e2a9\",\"headerText\":\"\",\"text\":\"Initial file\",\"location\":\"407:361\",\"size\":\"83:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"0\"},{\"identifier\":\"ce5edecd-be14-4abc-b022-ab4ba764fab7\",\"headerText\":\"\",\"text\":\"Masses\",\"location\":\"402:500\",\"size\":\"94:101\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"BOTTOMCENTER\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"3\"},{\"identifier\":\"a11dc7f6-cad2-4f5e-80ba-27796aac6d9e\",\"headerText\":\"Aerodynamics\",\"text\":\"The parametric study varies the aspect ratio from 5 to 30 for a fixed wing area. For every step, \\\"Evaluation\\\" prints the lift coefficient CL, the drag coefficient CD and the lift-to-drag ratio L/D.\\r\\n1) Click \\\"execute workflow\\\" and enter the start values, e.g. wing area 15 m\\u00b2, altitude 500 m, velocity 40 m/s, payload 200 kg, take-off mass 850 kg\\r\\n2) Open the \\\"Workflow Console\\\" and look for the output of \\\"Evaluation\\\"\\r\\n3) How does L/D change with the aspect ratio? Why? Hint: look up \\\"induced drag\\\".\\r\\n4) Run it again with a velocity of 25 m/s. What happens to CL? Look for a warning in the console.\\r\\nThe CPACS files are saved under 04_results.\",\"location\":\"300:20\",\"size\":\"1005:144\",\"alpha\":\"203\",\"colorHeader\":\"0:0:0\",\"colorText\":\"0:0:0\",\"colorBackground\":\"0:255:64\",\"labelPosition\":\"TOPLEFT\",\"textAlignmentType\":\"LEFT\",\"headerAlignmentType\":\"LEFT\",\"border\":\"false\",\"headerSize\":\"11\",\"textSize\":\"9\",\"zIndex\":\"4\"}]"
 }

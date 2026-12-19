@@ -62,12 +62,13 @@ of this repository, finish. The project `CPACS-RCE-Tutorials` now shows up in th
 | `02_DOE.wf` | design of experiments (Monte Carlo, 20 samples of wing area and aspect ratio) | – |
 | `03_structures_I.wf` | chain two tools, read results with *XML Values* | wing area, aspect ratio |
 | `03_structures_II.wf` | parametric study of the structural mass | wing area |
-| `04_aerodynamics.wf` | lift-to-drag ratio over the aspect ratio (parametric study) | wing area, altitude, velocity, masses |
-| `05_performance_I.wf` | the full chain: range of the aircraft | aspect ratio, wing area, altitude, velocity, masses |
-| `05_performance_II.wf` | parametric study of the range | wing area, altitude, velocity, masses |
+| `04_aerodynamics.wf` | lift-to-drag ratio over the aspect ratio (parametric study) | wing area, altitude, velocity, payload, take-off mass |
+| `05_performance_I.wf` | the full chain: range of the aircraft, find the best aspect ratio | aspect ratio, wing area, altitude, velocity, payload, take-off mass |
+| `05_performance_II.wf` | parametric study: range over aspect ratio and its optimum | wing area, altitude, velocity, payload, take-off mass |
 
 Recommended start values for a realistic two-seat motor glider: wing area 15 m², aspect ratio 20,
-altitude 500 m, velocity 40 m/s, payload 200 kg, fuel 70 kg. The models behind the tools and
+altitude 500 m, velocity 40 m/s, payload 200 kg, take-off mass 850 kg. The take-off mass is fixed;
+whatever the structure and the payload leave of it is fuel. The models behind the tools and
 the expected results are explained in [docs/physics.md](docs/physics.md).
 
 Double-click a workflow, press *Execute* (green arrow) and enter the start values. The tasks are written

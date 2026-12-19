@@ -12,8 +12,8 @@
 	              <aspectRatio>20</aspectRatio>
 	          </geometry>
 	          <masses>
-	              <fuel>175</fuel>
-	              <payload>250</payload>
+	              <takeOffMass>850</takeOffMass>
+	              <payload>200</payload>
 	              <createMassBreakdown>true</createMassBreakdown>
 	          </masses>
 	          <operation>

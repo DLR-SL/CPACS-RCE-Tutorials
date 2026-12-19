@@ -12,7 +12,7 @@
 	              <aspectRatio>20</aspectRatio>
 	          </geometry>
 	          <masses>
-	              <fuel>70</fuel>
+	              <takeOffMass>850</takeOffMass>
 	              <payload>200</payload>
 	              <createMassBreakdown>false</createMassBreakdown>
 	          </masses>

@@ -11,7 +11,8 @@ range of real aircraft.
 | aspect ratio | AR = b²/S | – | 20 |
 | span | b | m | 17.3 |
 | payload (two persons) | m_payload | kg | 200 |
-| fuel | m_fuel | kg | 70 (≈ 95 litres) |
+| maximum take-off mass | m_TO | kg | 850 (limit for powered sailplanes in CS-22) |
+| fuel (what the masses leave) | m_fuel | kg | 70 (≈ 95 litres) |
 | cruise speed | V | m/s | 40 (144 km/h) |
 | altitude | h | m | 500 |
 
@@ -21,15 +22,15 @@ results to it:
 ```
 AC Designer ──> Structures ──> Aerodynamics ──> Performance
 geometry,       wing mass,     lift and drag     range,
-masses,         empty mass     coefficients      flight time
-flight state
+masses,         empty mass,    coefficients      flight time
+flight state    fuel
 ```
 
 ## 1. AC Designer: geometry and flight state
 
 The tool scales the wing of the CPACS model so that it has the requested wing area S and
-aspect ratio AR (with TiGL). It also writes payload, fuel, altitude and Mach number into the
-CPACS file.
+aspect ratio AR (with TiGL). It also writes payload, take-off mass, altitude and Mach number into
+the CPACS file.
 
 The air at the given altitude follows the International Standard Atmosphere (ISA), valid up to 11 km:
 
@@ -66,16 +67,20 @@ The leading factor of 2 accounts for the spar web, joints and fittings.
 What this means:
 - **The span counts with b³.** A wing twice as long needs a spar about eight times as heavy.
   This is why slender wings with a high aspect ratio are expensive in mass.
-- **The weight W itself depends on the wing mass.** A heavier wing makes the aircraft
-  heavier, so the wing must become stronger and heavier again. The tool therefore iterates
-  until the take-off mass no longer changes.
+- **The wing is sized for the maximum take-off mass** m_TO = 850 kg, the limit of the
+  certification rule CS-22 for powered sailplanes.
 
-The rest of the aircraft (fuselage, tail, engine, propeller, systems) is a fixed 400 kg:
+The rest of the aircraft (fuselage, tail, engine, propeller, systems) is a fixed 400 kg. What
+the empty aircraft and the payload leave of the take-off mass can be filled up with fuel:
 
-    m_OEM = m_wing + 400 kg             operating empty mass
-    m_TO  = m_OEM + m_payload + m_fuel  take-off mass
+    m_OEM  = m_wing + 400 kg               operating empty mass
+    m_fuel = m_TO − m_OEM − m_payload      fuel
 
-Reference aircraft: m_wing ≈ 180 kg, m_OEM ≈ 580 kg, m_TO ≈ 850 kg.
+**Every kilogram of wing is a kilogram less fuel.** If nothing is left, the tool stops with an
+error. Reference aircraft: m_wing ≈ 180 kg, m_OEM ≈ 580 kg, m_fuel ≈ 70 kg.
+
+The tool also prints the span loading m_TO / b². CS-22 requires at most 3 kg/m² for powered
+sailplanes, i.e. at least 16.8 m span at 850 kg. The reference aircraft has 2.8 kg/m².
 
 ## 3. Aerodynamics: lift and drag
 
@@ -112,21 +117,37 @@ The fuel burns off during the flight, so the aircraft gets lighter and needs les
 logarithm accounts for that. For a propeller aircraft the range depends on L/D, not directly
 on the speed. The speed only determines the flight time t = R / V.
 
-Reference aircraft: R ≈ 1950 km, t ≈ 13.5 h. Real motor gliders reach 1000–1800 km.
+Reference aircraft: R ≈ 1960 km, t ≈ 13.6 h. Real motor gliders reach 1000–1800 km.
 
-## Trade-off to explore in the workflows
+## Trade-off to explore in the workflows: the optimum aspect ratio
 
-| Larger aspect ratio | Effect |
+| Larger aspect ratio (same wing area) | Effect |
 |---|---|
 | less induced drag → higher L/D | range ↑ |
-| larger span → heavier spar (b³) → heavier aircraft | range ↓ |
+| larger span → heavier spar (b³) → less fuel | range ↓ |
 
-At first the aerodynamic advantage wins. Above AR ≈ 25 the range hardly increases any more,
-because the heavier wing eats up the gain (workflows `04_aerodynamics` and `05_performance_II`).
+At a small aspect ratio the aerodynamic gain wins, at a large one the mass penalty. In between
+lies the **optimum** (S = 15 m², V = 40 m/s, payload 200 kg, m_TO = 850 kg):
+
+| Aspect ratio | 6 | 8 | 10 | **11–12** | 14 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| Fuel [kg] | 120 | 115 | 109 | **104** | 95 | 87 | 70 | 52 |
+| Range [km] | 2150 | 2370 | 2470 | **2480** | 2420 | 2310 | 1960 | 1490 |
+
+The optimum moves with the other inputs: at 30 m/s it lies at AR ≈ 14 (CL is higher, so the
+induced drag matters more), with 12 m² wing area also at AR ≈ 14, with 18 m² at AR ≈ 9
+(workflows `05_performance_I` and `05_performance_II`).
+
+**Bonus: certification.** All these optima have a span loading above 3 kg/m², so CS-22 would not
+allow them. With S = 15 m² the span must be at least 16.8 m (AR ≥ 18.9). The best permitted
+aircraft therefore lies exactly on this limit (R ≈ 2070 km), a typical situation in aircraft
+design: the constraint, not the unconstrained optimum, decides.
 
 ## Limits of the models
 
 - The flight speed is fixed. Real pilots fly at the speed of best L/D.
+- The aircraft is optimised for range only. Real motor gliders also have to glide well with the
+  engine off and climb in thermals; both favour long wings.
 - Climb, descent and reserves are ignored. The whole fuel is burnt in cruise.
 - Fuselage and tail do not change when the wing changes.
 - Only the bending of the wing is considered. Stiffness (flutter) and minimum thickness of

@@ -570,12 +570,12 @@
           <massBreakdown>
             <fuel>
               <massDescription uID="mFuel">
-                <mass>175.000000</mass>
+                <mass>70.000000</mass>
               </massDescription>
             </fuel>
             <payload>
               <massDescription uID="mPayload">
-                <mass>250.000000</mass>
+                <mass>200.000000</mass>
               </massDescription>
             </payload>
             <mOEM>

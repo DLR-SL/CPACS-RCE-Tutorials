@@ -18,7 +18,7 @@ class ToolWrapper:
 
         self.model_uid = None
 
-        self.input_data = {"span": None, "wingArea": None, "payload": None, "fuel": None}
+        self.input_data = {"span": None, "wingArea": None, "payload": None, "take_off": None}
         self.result = None
 
     def preprocessing(self):
@@ -49,11 +49,12 @@ class ToolWrapper:
         # Reference area consistent with TiGL's aspect ratio: S = b^2 / AR
         self.input_data["wingArea"] = self.input_data["span"] ** 2 / wing.get_aspect_ratio()
 
-        # Payload and fuel determine the weight the wing has to carry
+        # The wing is sized for the maximum take-off mass; payload is fixed
         model_xpath = self.tixi.uIDGetXPath(self.model_uid)
         massBreakdown_xpath = model_xpath + "/analyses/massBreakdown"
-        for key in ("payload", "fuel"):
-            xpath = f"{massBreakdown_xpath}/{key}/massDescription/mass"
+        for key, rel_xpath in (("payload", "payload/massDescription/mass"),
+                               ("take_off", "designMasses/mTOM/mass")):
+            xpath = f"{massBreakdown_xpath}/{rel_xpath}"
             if not self.tixi.checkElement(xpath):
                 raise RuntimeError(
                     f"{xpath} not found. Set createMassBreakdown to true in the AC Designer inputs."
@@ -67,12 +68,18 @@ class ToolWrapper:
             span=self.input_data["span"],
             wing_area=self.input_data["wingArea"],
             payload_mass=self.input_data["payload"],
-            fuel_mass=self.input_data["fuel"],
+            take_off_mass=self.input_data["take_off"],
         )
         self.result = calculator.run()
         print(
-            "Wing mass: %.1f kg, operating empty mass: %.1f kg, take-off mass: %.1f kg"
-            % (self.result["wing"], self.result["operating_empty"], self.result["take_off"])
+            "Wing mass: %.1f kg, operating empty mass: %.1f kg, fuel: %.1f kg, take-off mass: %.1f kg"
+            % (self.result["wing"], self.result["operating_empty"], self.result["fuel"],
+               self.result["take_off"])
+        )
+        # Certification rule CS-22 for powered sailplanes: m_TO / b^2 <= 3 kg/m^2
+        span_loading = self.result["take_off"] / self.input_data["span"] ** 2
+        print(
+            "Span loading m/b^2: %.2f kg/m^2 (CS-22 limit for powered sailplanes: 3)" % span_loading
         )
 
     def postprocessing(self):
@@ -92,7 +99,7 @@ class ToolWrapper:
         log_entry_xpath = change_log_xpath + "/logEntry[last()]"
         self.tixi.createElement(change_log_xpath, "logEntry")
         self.tixi.addTextElement(
-            log_entry_xpath, "description", "Wing mass added to massBreakdown"
+            log_entry_xpath, "description", "Operating empty mass and fuel added to massBreakdown"
         )
         self.tixi.addTextElement(log_entry_xpath, "timestamp", timestamp)
         self.tixi.addTextElement(log_entry_xpath, "creator", "Structures Tool")
@@ -105,6 +112,14 @@ class ToolWrapper:
         )
         self.tixi.addTextAttribute(
             model_xpath + "/analyses/massBreakdown/mOEM/massDescription", "uID", "mOEM"
+        )
+        # Fuel = what the take-off mass leaves after structure and payload
+        self._addElement(
+            model_xpath + "/analyses/massBreakdown/fuel/massDescription/mass",
+            "%f" % self.result["fuel"],
+        )
+        self.tixi.addTextAttribute(
+            model_xpath + "/analyses/massBreakdown/fuel/massDescription", "uID", "mFuel"
         )
 
         if self.cpacs_output:

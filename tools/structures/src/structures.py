@@ -19,9 +19,14 @@ The wing mass consists of two parts:
 
    A large span is heavy (b**3), a large or thick wing makes the spar lighter.
 
-The weight W depends on the wing mass itself (a heavier wing makes the aircraft
-heavier, which needs a stronger wing ...). The calculator therefore iterates
-until the take-off mass no longer changes.
+The aircraft is designed for a fixed maximum take-off mass (MTOM), e.g. the
+850 kg limit for powered sailplanes. Whatever the structure and the payload
+leave of it can be filled up with fuel:
+
+    m_fuel = MTOM - m_OEM - m_payload
+
+A heavier wing therefore means less fuel, which is the trade-off behind the
+optimum aspect ratio for the range.
 """
 
 import math
@@ -39,18 +44,18 @@ REST_MASS = 400.0  # fuselage, tail, engine, propeller and systems [kg]
 
 
 class StructureMassCalculator:
-    def __init__(self, span: float, wing_area: float, payload_mass: float, fuel_mass: float) -> None:
+    def __init__(self, span: float, wing_area: float, payload_mass: float, take_off_mass: float) -> None:
         """
         Args:
             span: wing span b [m]
             wing_area: reference wing area S [m^2]
             payload_mass: payload (crew and baggage) [kg]
-            fuel_mass: fuel at take-off [kg]
+            take_off_mass: maximum take-off mass the aircraft is designed for [kg]
         """
         self.span = span
         self.wing_area = wing_area
         self.payload_mass = payload_mass
-        self.fuel_mass = fuel_mass
+        self.take_off_mass = take_off_mass
 
     def wing_mass(self, take_off_mass: float) -> float:
         """Wing mass [kg] for a given take-off mass [kg]."""
@@ -64,20 +69,19 @@ class StructureMassCalculator:
         return m_skin + m_spar
 
     def run(self) -> dict:
-        """Iterate wing mass and take-off mass. Returns all masses in kg."""
-        fixed = REST_MASS + self.payload_mass + self.fuel_mass
-        take_off_mass = fixed
-        for _ in range(100):
-            m_wing = self.wing_mass(take_off_mass)
-            new_take_off_mass = fixed + m_wing
-            if abs(new_take_off_mass - take_off_mass) < 1e-6:
-                break
-            take_off_mass = new_take_off_mass
-        else:
-            raise RuntimeError("Wing mass iteration did not converge (wing too slender?)")
-
+        """Returns all masses in kg. Raises ValueError if no fuel is left."""
+        m_wing = self.wing_mass(self.take_off_mass)
+        m_oem = REST_MASS + m_wing
+        m_fuel = self.take_off_mass - m_oem - self.payload_mass
+        if m_fuel <= 0:
+            raise ValueError(
+                f"No fuel left: wing {m_wing:.0f} kg + rest {REST_MASS:.0f} kg + payload "
+                f"{self.payload_mass:.0f} kg exceed the take-off mass of {self.take_off_mass:.0f} kg. "
+                "Choose a smaller span (aspect ratio) or a higher take-off mass."
+            )
         return {
             "wing": m_wing,
-            "operating_empty": REST_MASS + m_wing,
-            "take_off": take_off_mass,
+            "operating_empty": m_oem,
+            "fuel": m_fuel,
+            "take_off": self.take_off_mass,
         }
