@@ -1,9 +1,11 @@
 # CPACS-RCE-Tutorials
 
-Hands-on tutorials for collaborative aircraft design with [CPACS](https://cpacs.de) and the
-workflow environment [RCE](https://rcenvironment.de). Four small Python tools (aircraft designer,
-structures, aerodynamics, performance) exchange a CPACS file and are chained in RCE workflows,
-from a single tool run up to parameter studies of the aircraft range.
+Hands-on tutorials for collaborative aircraft design with [CPACS](https://cpacs.de) and
+[RCE](https://rcenvironment.de). CPACS (Common Parametric Aircraft Configuration Schema) is an XML
+data format that describes an aircraft and its analysis results. RCE (Remote Component Environment)
+is a workflow environment that runs tools one after the other and passes files between them. Four
+small Python tools (AC Designer, Structures, Aerodynamics, Performance) exchange a CPACS file and are
+chained in RCE workflows, from a single tool run up to parameter studies of the aircraft range.
 
 ![RCE example](title_figure.png)
 
@@ -11,7 +13,7 @@ from a single tool run up to parameter studies of the aircraft range.
 
 | Software | Purpose | Get it |
 |---|---|---|
-| [pixi](https://pixi.sh) | installs Python, TiXI and TiGL for the tools | see below |
+| [pixi](https://pixi.sh) | installs Python and the CPACS libraries TiXI (XML access) and TiGL (geometry) | see below |
 | RCE ≥ 10.5 | runs the workflows | [rcenvironment.de → Download](https://rcenvironment.de/pages/download.html) |
 | Java ≥ 11 (64-bit) | required by RCE (not bundled with it) | e.g. [Adoptium Temurin](https://adoptium.net) or `apt install openjdk-17-jre` |
 
@@ -53,7 +55,7 @@ whenever you move the repository folder.
 
 In RCE: *File → Import… → General → Existing Projects into Workspace*, select the folder `workflows`
 of this repository, tick **Copy projects into workspace**, finish. The project `CPACS-RCE-Tutorials` now
-shows up in the Project Explorer. The copy is yours to change; the repository stays untouched.
+shows up in the Project Explorer. You can change the copy freely, and the repository stays untouched.
 
 The workflows write their results to `${dir:workspace}/CPACS-RCE-Tutorials`, that is, into the RCE
 workspace folder. Only with the copy is this folder the project itself, so the results appear in the
@@ -72,8 +74,8 @@ Project Explorer.
 | `05_performance_II.wf` | parametric study: range over aspect ratio and its optimum | wing area, altitude, velocity, payload, take-off mass |
 
 Recommended start values for a realistic two-seat motor glider: wing area 15 m², aspect ratio 20,
-altitude 500 m, velocity 40 m/s, payload 200 kg, take-off mass 850 kg. The take-off mass is fixed;
-whatever the structure and the payload leave of it is fuel. The AC Designer builds this aircraft by
+altitude 500 m, velocity 40 m/s, payload 200 kg, take-off mass 850 kg. The take-off mass is fixed,
+and whatever the structure and the payload leave of it is fuel. The AC Designer builds this aircraft by
 scaling the wing of the Pilatus P-3, a training aircraft from the 1950s. The models behind the tools and
 the expected results are explained in [docs/physics.md](docs/physics.md).
 How a tool is connected to CPACS (a core without CPACS plus a wrapper around it) is explained in
@@ -81,8 +83,8 @@ How a tool is connected to CPACS (a core without CPACS plus a wrapper around it)
 
 Double-click a workflow, press *Execute* (green arrow) and enter the start values. The tasks are written
 on the workflow canvas. Text output of the tools and of the *Evaluation* scripts appears in the
-*Workflow Console*. CPACS results are written to the folders `0X_results` of the project; every run is also available
-in RCE's *Data Management Browser*.
+*Workflow Console*. CPACS results are written to the folders `0X_results` of the project. Every run is
+also available in RCE's *Data Management Browser*.
 
 Background on CPACS: M. Alder, E. Moerland, J. Jepsen, B. Nagel, *Recent Advances in Establishing a
 Common Language for Aircraft Design with CPACS*, Aerospace Europe Conference 2020, Bordeaux,
@@ -92,11 +94,11 @@ Common Language for Aircraft Design with CPACS*, Aerospace Europe Conference 202
 
 | Symptom | Cause / fix |
 |---|---|
-| Tool missing in the palette | run `pixi run install-rce-tools` again; check that RCE uses the profile `default` |
+| Tool missing in the palette | run `pixi run install-rce-tools` again and check that RCE uses the profile `default` |
 | `Given project not found: CPACS-RCE-Tutorials` or `could not be found` | the project was not imported (step 5) |
 | Tool fails with `pixi: not found` | RCE was started before pixi was installed: restart RCE |
 | Results do not show up in the Project Explorer | the project was imported without *Copy projects into workspace*: delete it in RCE (do not delete its contents on disk) and import it again with the copy |
-| Workflow shows *unknown component* | an older RCE version or tool names were changed; do not rename the tools |
+| Workflow shows *unknown component* | an older RCE version, or the tools were renamed (keep their names) |
 
 ## Running without GUI (optional)
 

@@ -2,7 +2,7 @@
 
 The four tools describe a **two-seat motor glider**: a glider with a small piston engine,
 similar to a Stemme S10 or a Diamond HK36. The models are deliberately simple, so you can
-follow every formula by hand. Nevertheless all units fit together, and the results are in the
+follow every formula by hand. Nevertheless, all units fit together, and the results are in the
 range of real aircraft.
 
 | Quantity | Symbol | Unit | Typical value |
@@ -12,7 +12,7 @@ range of real aircraft.
 | span | b | m | 17.3 |
 | payload (two persons) | m_payload | kg | 200 |
 | maximum take-off mass | m_TO | kg | 850 (limit for powered sailplanes in CS-22) |
-| fuel (what the masses leave) | m_fuel | kg | 70 (≈ 95 litres) |
+| fuel (what the masses leave) | m_fuel | kg | 70 (≈ 95 liters) |
 | cruise speed | V | m/s | 40 (144 km/h) |
 | altitude | h | m | 500 |
 
@@ -30,8 +30,8 @@ flight state    fuel
 
 The tool starts from the wing of the Pilatus P-3, a training aircraft from the 1950s
 (S ≈ 16 m², AR ≈ 6.2), and scales it with TiGL to the requested wing area S and aspect ratio AR.
-With the start values above the result is the much more slender wing of the motor glider. It also writes payload, take-off mass, altitude and Mach number into
-the CPACS file.
+With the start values above, the result is the much more slender wing of the motor glider. The tool
+also writes payload, take-off mass, altitude and Mach number into the CPACS file.
 
 The air at the given altitude follows the International Standard Atmosphere (ISA), valid up to 11 km:
 
@@ -56,20 +56,18 @@ standing at its end. With an elliptic lift distribution the bending moment at th
 
     M_root = n · W · b / (3π)
 
-n = 5.3 · 1.5 ≈ 8 is the load factor: the wing must survive 5.3 times the weight W (gusts,
-manoeuvres), times a safety factor of 1.5. The spar is a beam whose height is the thickness of
-the wing (t/c = 14 % of the mean chord S/b). Sizing it for carbon fibre (strength per density
+n = 5.3 · 1.5 ≈ 8 is the load factor. The wing must survive 5.3 times the weight W (gusts,
+maneuvers), times a safety factor of 1.5. The spar is a beam whose height is the thickness of
+the wing (t/c = 14 % of the mean chord S/b). Sizing it for carbon fiber (strength per density
 σ/ρ ≈ 390 000 J/kg) gives
 
     m_spar = 2 · 2/(9π) · n · W · b³ / ((σ/ρ) · (t/c) · S)
 
 The leading factor of 2 accounts for the spar web, joints and fittings.
 
-What this means:
-- **The span counts with b³.** A wing twice as long needs a spar about eight times as heavy.
-  This is why slender wings with a high aspect ratio are expensive in mass.
-- **The wing is sized for the maximum take-off mass** m_TO = 850 kg, the limit of the
-  certification rule CS-22 for powered sailplanes.
+The span enters with b³, so a wing twice as long needs a spar about eight times as heavy. This
+is why slender wings with a high aspect ratio cost a lot of mass. The wing is sized for the maximum
+take-off mass m_TO = 850 kg, the limit of the certification rule CS-22 for powered sailplanes.
 
 The rest of the aircraft (fuselage, tail, engine, propeller, systems) is a fixed 400 kg. What
 the empty aircraft and the payload leave of the take-off mass can be filled up with fuel:
@@ -97,7 +95,8 @@ Drag follows the parabolic drag polar:
 
 - CD0 = 0.02 is the drag of the aircraft without lift (friction, engine, landing gear). A pure
   glider reaches about 0.012.
-- e = 0.8 is the Oswald factor: how close the wing comes to the ideal elliptic lift distribution.
+- e = 0.8 is the Oswald factor. It describes how close the wing comes to the ideal elliptic lift
+  distribution.
 - The **induced drag** shrinks with the aspect ratio. This is why gliders have long, slender wings.
 
 The glide ratio L/D = CL/CD of the reference aircraft is about 22.
@@ -141,17 +140,17 @@ induced drag matters more), with 12 m² wing area also at AR ≈ 14, with 18 m²
 
 **Bonus: certification.** All these optima have a span loading above 3 kg/m², so CS-22 would not
 allow them. With S = 15 m² the span must be at least 16.8 m (AR ≥ 18.9). The best permitted
-aircraft therefore lies exactly on this limit (R ≈ 2070 km), a typical situation in aircraft
-design: the constraint, not the unconstrained optimum, decides.
+aircraft therefore lies exactly on this limit (R ≈ 2070 km). This is the usual case in aircraft
+design, where a requirement such as a certification limit often fixes the design.
 
 ## Limits of the models
 
 - The flight speed is fixed. Real pilots fly at the speed of best L/D.
-- The aircraft is optimised for range only. Real motor gliders also have to glide well with the
-  engine off and climb in thermals; both favour long wings.
-- Climb, descent and reserves are ignored. The whole fuel is burnt in cruise.
+- The aircraft is optimized for range only. Real motor gliders also have to glide well with the
+  engine off and climb in thermals. Both favor long wings.
+- Climb, descent and reserves are ignored. All the fuel is burned in cruise.
 - Fuselage and tail do not change when the wing changes.
 - Only the bending of the wing is considered. Stiffness (flutter) and minimum thickness of
   the skin are not.
 
-These are good starting points for your own improvements of the tools.
+Each of these limits is a starting point for improving the tools yourself.

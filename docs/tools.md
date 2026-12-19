@@ -17,17 +17,17 @@ flowchart LR
     W2 -- "CPACS file" --> RCE2["next tool"]
 ```
 
-**The core speaks its own language, the wrapper translates.** The core is written as if CPACS did
-not exist. That is how existing programs are connected to CPACS in practice: the program stays as it
-is, only a thin wrapper is added around it.
+The core is written as if CPACS did not exist, and the wrapper translates between CPACS and the
+core. This is how existing programs are usually connected to CPACS. The program stays as it is, and
+only a thin wrapper is added around it.
 
 ## What the wrapper translates
 
 The wrapper does everything that depends on CPACS:
 
-- **find the values** in the CPACS file (XPaths, uIDs, TiGL for the geometry),
-- **convert** them into the units and quantities the core expects, following the CPACS conventions,
-- **write the results** back to the right place and document the change in the header.
+- find the values in the CPACS file (XPaths, uIDs, TiGL for the geometry),
+- convert them into the units and quantities the core expects, following the CPACS conventions,
+- write the results back to the right place and document the change in the header.
 
 | Tool | Wrapper reads and converts | Core computes | Wrapper writes |
 |---|---|---|---|
@@ -35,21 +35,22 @@ The wrapper does everything that depends on CPACS:
 | Aerodynamics | area, aspect ratio, masses, altitude, Mach number (passed on unchanged) | air density, CL, CD | `aeroPerformanceMap/cl`, `cd` |
 | Performance | take-off mass = sum of the masses, L/D = CL / CD, velocity from Mach number and altitude | range (Breguet), flight time | `trajectory/global/distance` |
 
-Compare Aerodynamics and Performance: CPACS describes the flight condition by altitude and Mach
-number, and defines both with the ICAO standard atmosphere (ISA). The Aerodynamics core works with
-altitude and Mach number anyway, so the wrapper passes them on. The Performance core expects a
-velocity in m/s, so the wrapper converts the Mach number with the ISA. Either way the core is not
-changed for CPACS.
+Aerodynamics and Performance show two ways of handling the flight condition. CPACS describes it by
+altitude and Mach number, and defines both with the ICAO standard atmosphere (ISA). The Aerodynamics
+core works with altitude and Mach number anyway, so the wrapper passes them on. The Performance core
+expects a velocity in m/s, so the wrapper converts the Mach number with the ISA. In both cases the
+core stays unchanged.
 
-The **AC Designer** is the exception: it has no core, because its job is CPACS itself (see below).
+Only the **AC Designer** has no core, because its job is CPACS itself (see below).
 
 ## The AC Designer: an initializer
 
-The analysis tools need an aircraft to work on. The AC Designer creates it: it is an **initializer**.
-Its only input is its own tool-specific data in `/cpacs/toolspecific` (wing area, aspect ratio, masses,
-flight state). From these few parameters it builds a complete CPACS aircraft model: it takes a template
-aircraft, scales the wing with TiGL and creates the first entries of the mass breakdown and the aero
-map. Structures, Aerodynamics and Performance then analyse this model.
+The analysis tools need an aircraft to work on, and the AC Designer creates it. A tool of this kind
+is called an **initializer**. Its only input is its own tool-specific data in `/cpacs/toolspecific`
+(wing area, aspect ratio, masses, flight state). From these few parameters it builds a complete CPACS
+aircraft model. For this, it takes a template aircraft, scales the wing with TiGL and creates the
+first entries of the mass breakdown and the aero map. Structures, Aerodynamics and Performance then
+analyze this model.
 
 The template is the wing of the **Pilatus P-3**, a training aircraft from the 1950s (data set by
 Prof. Michel Guillaume, span 10 m, aspect ratio 6.2). The AC Designer scales it to the requested wing
@@ -58,10 +59,10 @@ area and aspect ratio, for the recommended start values to the wing of a two-sea
 design.
 
 In real aircraft design this is the job of a conceptual design tool. Such a tool works directly in
-CPACS, so it has no separate core either. The cycle usually does not stop after one pass: the analysis
-results (a heavier wing, more drag) go back to the design tool, which **re-sizes** the aircraft, and
-the analyses run again until the design no longer changes. Initializing, analysing and re-sizing
-together are called **aircraft synthesis**.
+CPACS, so it has no separate core either. Usually the process does not stop after one pass. The
+analysis results (a heavier wing, more drag) go back to the design tool, which **re-sizes** the
+aircraft, and the analyses run again until the design no longer changes. Initializing, analyzing and
+re-sizing together are called **aircraft synthesis**.
 
 ```mermaid
 flowchart LR
@@ -72,8 +73,8 @@ flowchart LR
 
 The tutorials keep it simpler and stop after one pass. The take-off mass is fixed (850 kg) and the
 fuel is what the other masses leave, so a heavier wing does not change the design itself. The loops in
-the workflows (parametric study, design of experiments) change the input parameters of the AC Designer
-from the outside; they do not feed analysis results back.
+the workflows (parametric study, design of experiments) only change the input parameters of the AC
+Designer from the outside and do not feed analysis results back.
 
 ## Structure of a wrapper
 
@@ -89,7 +90,7 @@ def run(self):
 
 Below `run()` follow the *CPACS helpers*: writing the change log entry, creating elements, saving.
 They are the same in every tool, so you only need to read them once. Each tool keeps its own copy,
-so a tool folder works on its own and can serve as a template for your own tool.
+so a tool folder works on its own and can be used as a template for your own tool.
 
 ## Why the split pays off
 
