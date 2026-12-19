@@ -44,8 +44,8 @@
   "toolDescription" : "",
   "toolIconPath" : "logo.png",
   "toolIntegrationVersion" : 1,
-  "toolIntegratorE-Mail" : "marko.alder@dlr.de",
-  "toolIntegratorName" : "Marko Ader",
+  "toolIntegratorE-Mail" : "cpacs@dlr.de",
+  "toolIntegratorName" : "Marko Alder",
   "toolName" : "Aerodynamics",
   "toolProperties" : {
     "Default" : { }

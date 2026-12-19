@@ -45,7 +45,7 @@
   "toolDescription" : "",
   "toolIconPath" : "logo.png",
   "toolIntegrationVersion" : 1,
-  "toolIntegratorE-Mail" : "marko.alder@dlr.de",
+  "toolIntegratorE-Mail" : "cpacs@dlr.de",
   "toolIntegratorName" : "Marko Alder",
   "toolName" : "Performance",
   "toolProperties" : {
