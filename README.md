@@ -52,7 +52,12 @@ whenever you move the repository folder.
 **5. Open the workflows**
 
 In RCE: *File → Import… → General → Existing Projects into Workspace*, select the folder `workflows`
-of this repository, finish. The project `CPACS-RCE-Tutorials` now shows up in the Project Explorer.
+of this repository, tick **Copy projects into workspace**, finish. The project `CPACS-RCE-Tutorials` now
+shows up in the Project Explorer. The copy is yours to change; the repository stays untouched.
+
+The workflows write their results to `${dir:workspace}/CPACS-RCE-Tutorials`, that is, into the RCE
+workspace folder. Only with the copy is this folder the project itself, so the results appear in the
+Project Explorer.
 
 ## Tutorials
 
@@ -73,7 +78,7 @@ the expected results are explained in [docs/physics.md](docs/physics.md).
 
 Double-click a workflow, press *Execute* (green arrow) and enter the start values. The tasks are written
 on the workflow canvas. Text output of the tools and of the *Evaluation* scripts appears in the
-*Workflow Console*. CPACS results are written to `workflows/0X_results/`; every run is also available
+*Workflow Console*. CPACS results are written to the folders `0X_results` of the project; every run is also available
 in RCE's *Data Management Browser*.
 
 Background on CPACS: `workflows/Material/`.
@@ -85,6 +90,7 @@ Background on CPACS: `workflows/Material/`.
 | Tool missing in the palette | run `pixi run install-rce-tools` again; check that RCE uses the profile `default` |
 | `Given project not found: CPACS-RCE-Tutorials` or `could not be found` | the project was not imported (step 5) |
 | Tool fails with `pixi: not found` | RCE was started before pixi was installed: restart RCE |
+| Results do not show up in the Project Explorer | the project was imported without *Copy projects into workspace*: delete it in RCE (do not delete its contents on disk) and import it again with the copy |
 | Workflow shows *unknown component* | an older RCE version or tool names were changed; do not rename the tools |
 
 ## Running without GUI (optional)
