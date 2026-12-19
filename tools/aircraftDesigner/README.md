@@ -1,6 +1,9 @@
 # Aircraft Designer
 
-This tool mimics an aircraft design tool, which initiates a first aircraft geometry.
+This tool mimics a conceptual aircraft design tool (an *initializer*): from a few tool-specific
+parameters (wing area, aspect ratio, masses, flight state) it creates the CPACS aircraft model that
+the analysis tools work on. In a full aircraft synthesis the analysis results would come back to this
+tool for re-sizing; the tutorials stop after one pass.
 
 Unlike the other tools it has no CPACS-free core: its job is CPACS itself. See
 [docs/tools.md](../../docs/tools.md).

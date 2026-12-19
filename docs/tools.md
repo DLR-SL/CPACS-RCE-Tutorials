@@ -41,9 +41,33 @@ altitude and Mach number anyway, so the wrapper passes them on. The Performance 
 velocity in m/s, so the wrapper converts the Mach number with the ISA. Either way the core is not
 changed for CPACS.
 
-The **AC Designer** is the exception: it has no core, because its job is CPACS itself. It takes a
-template aircraft, scales the wing with TiGL and creates the first entries of the mass breakdown and
-the aero map.
+The **AC Designer** is the exception: it has no core, because its job is CPACS itself (see below).
+
+## The AC Designer: an initializer
+
+The analysis tools need an aircraft to work on. The AC Designer creates it: it is an **initializer**.
+Its only input is its own tool-specific data in `/cpacs/toolspecific` (wing area, aspect ratio, masses,
+flight state). From these few parameters it builds a complete CPACS aircraft model: it takes a template
+aircraft, scales the wing with TiGL and creates the first entries of the mass breakdown and the aero
+map. Structures, Aerodynamics and Performance then analyse this model.
+
+In real aircraft design this is the job of a conceptual design tool. Such a tool works directly in
+CPACS, so it has no separate core either. The cycle usually does not stop after one pass: the analysis
+results (a heavier wing, more drag) go back to the design tool, which **re-sizes** the aircraft, and
+the analyses run again until the design no longer changes. Initializing, analysing and re-sizing
+together are called **aircraft synthesis**.
+
+```mermaid
+flowchart LR
+    P["tool-specific<br/>parameters"] --> D["AC Designer<br/>(initialize, re-size)"]
+    D -- "CPACS file" --> S["Structures"] --> A["Aerodynamics"] --> Perf["Performance"]
+    Perf -. "results (synthesis loop,<br/>not part of these tutorials)" .-> D
+```
+
+The tutorials keep it simpler and stop after one pass. The take-off mass is fixed (850 kg) and the
+fuel is what the other masses leave, so a heavier wing does not change the design itself. The loops in
+the workflows (parametric study, design of experiments) change the input parameters of the AC Designer
+from the outside; they do not feed analysis results back.
 
 ## Structure of a wrapper
 
