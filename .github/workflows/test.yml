@@ -1,0 +1,35 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.4
+        with:
+          pixi-version: v0.86.0
+          cache: true
+          locked: true
+
+      - name: Run the tests of all tools
+        run: pixi run test
+
+      - name: Register the tools in a fresh RCE profile
+        shell: bash
+        run: |
+          profile="$RUNNER_TEMP/rce-profile"
+          pixi run install-rce-tools --profile "$profile"
+          count=$(ls "$profile"/integration/tools/common/*/configuration.json | wc -l)
+          echo "$count tool integrations written"
+          test "$count" -eq 4
