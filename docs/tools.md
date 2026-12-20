@@ -103,3 +103,22 @@ so a tool folder works on its own and can be used as a template for your own too
   a notebook.
 
 The physics of the cores is explained in [physics.md](physics.md).
+
+## Further reading
+
+- CPACS: M. Alder, E. Moerland, J. Jepsen, B. Nagel: *Recent Advances in Establishing a Common
+  Language for Aircraft Design with CPACS*, Aerospace Europe Conference 2020,
+  [doi:10.5281/zenodo.23764824](https://doi.org/10.5281/zenodo.23764824). Schema and documentation
+  at [cpacs.de](https://cpacs.de), source on [GitHub](https://github.com/DLR-SL/CPACS).
+- XPath, the path language the wrappers use to find values in the CPACS file:
+  [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/XPath).
+- TiXI: [github.com/DLR-SC/tixi](https://github.com/DLR-SC/tixi).
+- TiGL: M. Siggel, J. Kleinert, T. Stollenwerk, R. Maierl: *TiGL: An Open Source Computational
+  Geometry Library for Parametric Aircraft Design*, Mathematics in Computer Science 13, 367–389, 2019,
+  [doi:10.1007/s11786-019-00401-y](https://doi.org/10.1007/s11786-019-00401-y)
+  (preprint [arXiv:1810.10795](https://arxiv.org/abs/1810.10795)).
+- RCE: B. Boden et al.: *RCE: An Integration Environment for Engineering and Science*, SoftwareX 15,
+  100759, 2021, [doi:10.1016/j.softx.2021.100759](https://doi.org/10.1016/j.softx.2021.100759)
+  (preprint [arXiv:1908.03461](https://arxiv.org/abs/1908.03461)).
+- Aircraft synthesis and sizing: the textbooks by Raymer and Torenbeek, listed in
+  [physics.md](physics.md#further-reading).
